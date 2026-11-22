@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7f2" />
+    <title>Hausübersicht</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Hausübersicht">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 3l8.5 7.5V21h-6v-6h-5v6h-6z"/><path d="M8 21v-6h8v6"/></svg>
+          </span>
+          <span>Haus</span>
+        </a>
+
+        <nav class="nav-list" aria-label="Hauptnavigation">
+          <button class="nav-item active" type="button" data-view="overview">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+            <span>Übersicht</span>
+          </button>
+          <button class="nav-item" type="button" data-view="rooms">
+            <svg viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12"/><path d="M9 20v-7h6v7M3 10h18"/></svg>
+            <span>Räume</span>
+          </button>
+          <button class="nav-item" type="button" data-view="automations">
+            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+            <span>Szenen</span>
+          </button>
+          <button class="nav-item" type="button" data-view="analytics">
+            <svg viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m6 16v-7m5 7V7"/></svg>
+            <span>Verbrauch</span>
+          </button>
+          <button class="nav-item" type="button" data-view="photovoltaic">
+            <svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="m7 10 2-6h6l2 6M7 10l-2 10M17 10l2 10M7 15h10M12 10v10M9 4h6"/></svg>
+            <span>Photovoltaik</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="profile" type="button" aria-label="Profil öffnen">
+            <span class="avatar">JS</span>
+            <span class="profile-copy"><strong>Janik</strong><small>Zu Hause</small></span>
+            <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="greeting">Guten Morgen</p>
+            <h1>Mein Zuhause</h1>
+          </div>
+          <div class="top-actions">
+            <span class="weather"><span class="weather-icon">☀</span><strong>22°</strong></span>
+            <button class="icon-button" type="button" aria-label="Benachrichtigungen">
+              <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+              <span class="notification-dot"></span>
+            </button>
+          </div>
+        </header>
+
+        <div id="overviewView" class="view active">
+          <section class="stats-grid" aria-label="Hausstatus">
+            <article class="stat-card temperature">
+              <div class="stat-heading"><span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M14 14.76V5a4 4 0 0 0-8 0v9.76a6 6 0 1 0 8 0Z"/><path d="M10 7v10"/></svg></span><span>Innenraum</span></div>
+              <strong class="stat-value"><span id="indoorTemp">21.6</span>°</strong>
+              <small>Idealtemperatur</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-heading"><span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></span><span>Luftfeuchte</span></div>
+              <strong class="stat-value"><span id="humidity">48</span>%</strong>
+              <small>Optimal</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-heading"><span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Energie heute</span></div>
+              <strong class="stat-value"><span id="energy">12.4</span> kWh</strong>
+              <small class="positive">8% weniger</small>
+            </article>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <div><p class="eyebrow">Schnellzugriff</p><h2>Meine Räume</h2></div>
+              <button class="text-button" type="button" id="addRoomButton">Raum hinzufügen <span>+</span></button>
+            </div>
+            <div class="rooms-grid" id="roomsGrid">
+              <button class="room-card" type="button" data-room="Wohnzimmer">
+                <span class="room-icon sofa-icon">
+                  <svg viewBox="0 0 48 48"><path d="M12 31h24v7H12zM15 31v-7c0-3 2-5 5-5h8c3 0 5 2 5 5v7M10 28v-6c0-3 2-5 5-5h18c3 0 5 2 5 5v6"/><path d="M10 28c-3 0-5 2-5 5v5h38v-5c0-3-2-5-5-5"/></svg>
+                </span>
+                <span class="room-copy"><strong>Wohnzimmer</strong><small>5 Geräte</small></span>
+                <span class="room-status"><i></i> 21.4°</span>
+              </button>
+              <button class="room-card" type="button" data-room="Küche">
+                <span class="room-icon kitchen-icon">
+                  <svg viewBox="0 0 48 48"><rect x="9" y="13" width="30" height="23" rx="3"/><circle cx="16" cy="21" r="4"/><circle cx="32" cy="21" r="4"/><path d="M9 29h30M24 13v16"/></svg>
+                </span>
+                <span class="room-copy"><strong>Küche</strong><small>3 Geräte</small></span>
+                <span class="room-status"><i></i> 20.8°</span>
+              </button>
+              <button class="room-card" type="button" data-room="Schlafzimmer">
+                <span class="room-icon bed-icon">
+                  <svg viewBox="0 0 48 48"><path d="M8 34V15M40 34V23M8 27h32v7M8 27h32"/><path d="M13 27v-8h10c4 0 6 3 6 6v2"/></svg>
+                </span>
+                <span class="room-copy"><strong>Schlafzimmer</strong><small>4 Geräte</small></span>
+                <span class="room-status muted"><i></i> 19.2°</span>
+              </button>
+              <button class="room-card" type="button" data-room="Badezimmer">
+                <span class="room-icon bath-icon">
+                  <svg viewBox="0 0 48 48"><path d="M10 23h28v4c0 7-5 11-11 11h-6c-6 0-11-4-11-11zM14 23v-7h11v7M29 16h7M36 16v-4"/><path d="M13 38v4M35 38v4"/></svg>
+                </span>
+                <span class="room-copy"><strong>Badezimmer</strong><small>2 Geräte</small></span>
+                <span class="room-status"><i></i> 23.1°</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="section-block devices-section">
+            <div class="section-heading">
+              <div><p class="eyebrow">Aktiv</p><h2>Geräte</h2></div>
+                <div class="device-actions">
+                  <button class="filter-button" type="button" id="filterButton" aria-expanded="false">Alle <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+                  <button class="add-device-button" type="button" id="addDeviceButton"><span>+</span> Gerät hinzufügen</button>
+                </div>
+            </div>
+            <div class="devices-grid" id="devicesGrid">
+              <article class="device-card on" data-device="Deckenlampe" data-category="licht">
+                <header><span class="device-icon lamp"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8 14h8l2-7H6z"/></svg></span><button class="power-switch" type="button" role="switch" aria-checked="true" aria-label="Deckenlampe ein-/ausschalten"><span></span></button></header>
+                <div class="device-info"><strong>Deckenlampe</strong><small>Wohnzimmer · Licht</small></div>
+              </article>
+              <article class="device-card on" data-device="Heizung" data-category="klima">
+                <header><span class="device-icon heat"><svg viewBox="0 0 24 24"><path d="M12 4v16M6 8l6 4 6-4M6 16l6-4 6 4"/></svg></span><button class="power-switch" type="button" role="switch" aria-checked="true" aria-label="Heizung ein-/ausschalten"><span></span></button></header>
+                <div class="device-info"><strong>Heizung</strong><small>Wohnzimmer · 21.4°</small></div>
+              </article>
+              <article class="device-card" data-device="Fernseher" data-category="unterhaltung">
+                <header><span class="device-icon tv"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 22h8M12 18v4"/></svg></span><button class="power-switch" type="button" role="switch" aria-checked="false" aria-label="Fernseher ein-/ausschalten"><span></span></button></header>
+                <div class="device-info"><strong>Fernseher</strong><small>Wohnzimmer · Aus</small></div>
+              </article>
+              <article class="device-card on" data-device="Air Purifier" data-category="klima">
+                <header><span class="device-icon air"><svg viewBox="0 0 24 24"><path d="M4 12h10c3 0 3-5 0-5-2 0-2 2-2 2M4 16h13c4 0 4-6 0-6M4 8h6"/></svg></span><button class="power-switch" type="button" role="switch" aria-checked="true" aria-label="Air Purifier ein-/ausschalten"><span></span></button></header>
+                <div class="device-info"><strong>Air Purifier</strong><small>Schlafzimmer · Stufe 2</small></div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <div id="roomsView" class="view">
+          <section class="rooms-page">
+            <div class="section-heading rooms-page-heading">
+              <div><p class="eyebrow">Mein Zuhause</p><h2>Alle Räume</h2></div>
+              <button class="add-device-button" type="button" id="addRoomViewButton"><span>+</span> Raum hinzufügen</button>
+            </div>
+            <div class="all-rooms-grid" id="allRoomsGrid">
+              <article class="all-room-card">
+                <header>
+                  <span class="room-icon sofa-icon">
+                    <svg viewBox="0 0 48 48"><path d="M12 31h24v7H12zM15 31v-7c0-3 2-5 5-5h8c3 0 5 2 5 5v7M10 28v-6c0-3 2-5 5-5h18c3 0 5 2 5 5v6"/><path d="M10 28c-3 0-5 2-5 5v5h38v-5c0-3-2-5-5-5"/></svg>
+                  </span>
+                  <span class="room-temperature">21.4°</span>
+                </header>
+                <div class="all-room-copy"><h3>Wohnzimmer</h3><p>5 Geräte · 2 aktiv</p></div>
+                <div class="room-device-dots" aria-label="Aktive Geräte"><i></i><i></i><i></i><i></i><i></i></div>
+              </article>
+              <article class="all-room-card">
+                <header>
+                  <span class="room-icon kitchen-icon">
+                    <svg viewBox="0 0 48 48"><rect x="9" y="13" width="30" height="23" rx="3"/><circle cx="16" cy="21" r="4"/><circle cx="32" cy="21" r="4"/><path d="M9 29h30M24 13v16"/></svg>
+                  </span>
+                  <span class="room-temperature">20.8°</span>
+                </header>
+                <div class="all-room-copy"><h3>Küche</h3><p>3 Geräte · 0 aktiv</p></div>
+                <div class="room-device-dots inactive" aria-label="Keine aktiven Geräte"><i></i><i></i><i></i></div>
+              </article>
+              <article class="all-room-card">
+                <header>
+                  <span class="room-icon bed-icon">
+                    <svg viewBox="0 0 48 48"><path d="M8 34V15M40 34V23M8 27h32v7M8 27h32"/><path d="M13 27v-8h10c4 0 6 3 6 6v2"/></svg>
+                  </span>
+                  <span class="room-temperature muted-temp">19.2°</span>
+                </header>
+                <div class="all-room-copy"><h3>Schlafzimmer</h3><p>4 Geräte · 1 aktiv</p></div>
+                <div class="room-device-dots" aria-label="Aktive Geräte"><i class="active-dot"></i><i></i><i></i><i></i></div>
+              </article>
+              <article class="all-room-card">
+                <header>
+                  <span class="room-icon bath-icon">
+                    <svg viewBox="0 0 48 48"><path d="M10 23h28v4c0 7-5 11-11 11h-6c-6 0-11-4-11-11zM14 23v-7h11v7M29 16h7M36 16v-4"/><path d="M13 38v4M35 38v4"/></svg>
+                  </span>
+                  <span class="room-temperature">23.1°</span>
+                </header>
+                <div class="all-room-copy"><h3>Badezimmer</h3><p>2 Geräte · 1 aktiv</p></div>
+                <div class="room-device-dots" aria-label="Aktive Geräte"><i class="active-dot"></i><i></i></div>
+              </article>
+              <article class="all-room-card">
+                <header>
+                  <span class="room-icon office-icon">
+                    <svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="22" rx="3"/><path d="M8 28h32M18 38h12M24 32v6M14 38h20"/></svg>
+                  </span>
+                  <span class="room-temperature">21.0°</span>
+                </header>
+                <div class="all-room-copy"><h3>Arbeitszimmer</h3><p>3 Geräte · 0 aktiv</p></div>
+                <div class="room-device-dots inactive" aria-label="Keine aktiven Geräte"><i></i><i></i><i></i></div>
+              </article>
+              <article class="all-room-card">
+                <header>
+                  <span class="room-icon hallway-icon">
+                    <svg viewBox="0 0 48 48"><path d="M8 40V8h32v32M16 40V20h16v20M16 20l8-8 8 8M24 12v28"/></svg>
+                  </span>
+                  <span class="room-temperature">20.2°</span>
+                </header>
+                <div class="all-room-copy"><h3>Flur</h3><p>2 Geräte · 1 aktiv</p></div>
+                <div class="room-device-dots" aria-label="Aktive Geräte"><i class="active-dot"></i><i></i></div>
+              </article>
+            </div>
+          </section>
+        </div>
+        <div id="automationsView" class="view">
+          <section class="tasks-page">
+            <div class="section-heading tasks-heading">
+              <div><p class="eyebrow">Heute</p><h2>Haushaltsaufgaben</h2></div>
+              <button class="text-button" type="button" id="clearCompletedTasks">Erledigte entfernen</button>
+            </div>
+
+            <article class="task-progress-card">
+              <div>
+                <span>Fortschritt</span>
+                <strong><span id="taskCompletedCount">2</span> von <span id="taskTotalCount">5</span> erledigt</strong>
+              </div>
+              <div class="task-progress"><span id="taskProgressBar" style="width:40%"></span></div>
+            </article>
+
+            <form class="task-form" id="taskForm">
+              <input id="taskInput" type="text" placeholder="Neue Haushaltsaufgabe eingeben..." required />
+              <select id="taskArea" aria-label="Aufgabenbereich">
+                <option>Wohnzimmer</option>
+                <option>Küche</option>
+                <option>Schlafzimmer</option>
+                <option>Badezimmer</option>
+                <option>Arbeitszimmer</option>
+                <option>Garten</option>
+                <option>Haushalt allgemein</option>
+              </select>
+              <button type="submit" aria-label="Aufgabe hinzufügen">+</button>
+            </form>
+
+            <div class="task-list" id="taskList">
+              <label class="task-item completed">
+                <input type="checkbox" checked />
+                <span class="task-check" aria-hidden="true"></span>
+                <span class="task-copy"><strong>Küche putzen</strong><small>Küche</small></span>
+                <button class="task-delete" type="button" aria-label="Aufgabe löschen">×</button>
+              </label>
+              <label class="task-item completed">
+                <input type="checkbox" checked />
+                <span class="task-check" aria-hidden="true"></span>
+                <span class="task-copy"><strong>Pflanzen gießen</strong><small>Garten</small></span>
+                <button class="task-delete" type="button" aria-label="Aufgabe löschen">×</button>
+              </label>
+              <label class="task-item">
+                <input type="checkbox" />
+                <span class="task-check" aria-hidden="true"></span>
+                <span class="task-copy"><strong>Wäsche waschen</strong><small>Haushalt allgemein</small></span>
+                <button class="task-delete" type="button" aria-label="Aufgabe löschen">×</button>
+              </label>
+              <label class="task-item">
+                <input type="checkbox" />
+                <span class="task-check" aria-hidden="true"></span>
+                <span class="task-copy"><strong>Staubsaugen</strong><small>Wohnzimmer</small></span>
+                <button class="task-delete" type="button" aria-label="Aufgabe löschen">×</button>
+              </label>
+              <label class="task-item">
+                <input type="checkbox" />
+                <span class="task-check" aria-hidden="true"></span>
+                <span class="task-copy"><strong>Badezimmer reinigen</strong><small>Badezimmer</small></span>
+                <button class="task-delete" type="button" aria-label="Aufgabe löschen">×</button>
+              </label>
+            </div>
+          </section>
+        </div>
+        <div id="analyticsView" class="view placeholder-view">
+          <div class="placeholder-card"><h2>Verbrauch</h2><p>Aktueller Verbrauch heute: <strong>12.4 kWh</strong>.</p></div>
+        </div>
+        <div id="photovoltaicView" class="view">
+          <section class="pv-hero">
+            <div class="pv-sun" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+            </div>
+            <div class="pv-hero-copy">
+              <p class="eyebrow">PV-Anlage</p>
+              <h2><span id="pvProduction">4.8</span> kW</h2>
+              <p>Aktuelle Solarerzeugung</p>
+            </div>
+            <div class="pv-status"><i></i> Produziert</div>
+          </section>
+
+          <section class="pv-grid" aria-label="Photovoltaik-Übersicht">
+            <article class="pv-card">
+              <div class="pv-card-heading"><span class="pv-card-icon"><svg viewBox="0 0 24 24"><path d="M3 12h5l2-5 4 10 2-5h5"/></svg></span><span>Eigenverbrauch</span></div>
+              <strong><span id="pvSelfConsumption">78</span>%</strong>
+              <small>3.74 kW werden selbst genutzt</small>
+              <div class="progress"><span style="width:78%"></span></div>
+            </article>
+            <article class="pv-card">
+              <div class="pv-card-heading"><span class="pv-card-icon export"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><span>Einspeisung</span></div>
+              <strong><span id="pvFeedIn">1.06</span> kW</strong>
+              <small>Aktuell ins Netz eingespeist</small>
+              <div class="progress blue"><span style="width:22%"></span></div>
+            </article>
+            <article class="pv-card battery-card">
+              <div class="pv-card-heading"><span class="pv-card-icon battery"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="16" height="12" rx="2"/><path d="M21 10v4M7 10v4M11 10v4M15 10v4"/></svg></span><span>Batteriespeicher</span></div>
+              <strong><span id="pvBattery">64</span>%</strong>
+              <small>8.3 kWh gespeichert</small>
+              <div class="progress battery-progress"><span style="width:64%"></span></div>
+            </article>
+          </section>
+
+          <section class="pv-details">
+            <div class="section-heading">
+              <div><p class="eyebrow">Heute</p><h2>Energieverteilung</h2></div>
+              <button class="filter-button" type="button" id="pvPeriodButton">Heute <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+            </div>
+            <div class="pv-chart-card">
+              <div class="pv-chart" aria-label="Solare Erzeugung im Tagesverlauf">
+                <div class="chart-grid"></div>
+                <svg viewBox="0 0 700 220" preserveAspectRatio="none" role="img" aria-label="Erzeugung steigt am Vormittag und sinkt am Abend">
+                  <defs>
+                    <linearGradient id="pvFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#e8b85d" stop-opacity=".34"/>
+                      <stop offset="100%" stop-color="#e8b85d" stop-opacity=".02"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="pv-area" d="M0 206 C70 202 95 170 130 145 C180 108 235 55 290 46 C345 38 390 65 435 90 C480 116 520 145 570 162 C620 178 660 198 700 206 L700 220 L0 220 Z"/>
+                  <path class="pv-line" d="M0 206 C70 202 95 170 130 145 C180 108 235 55 290 46 C345 38 390 65 435 90 C480 116 520 145 570 162 C620 178 660 198 700 206"/>
+                </svg>
+                <div class="chart-labels"><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span></div>
+              </div>
+              <div class="pv-day-summary">
+                <div><span>Gesamterzeugung</span><strong>18.7 kWh</strong></div>
+                <div><span>Davon Eigenverbrauch</span><strong>14.6 kWh</strong></div>
+                <div><span>Eingespeist</span><strong>4.1 kWh</strong></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" type="button" aria-label="Schließen">×</button>
+        <h2 id="modalTitle">Neuer Raum</h2>
+        <form id="roomForm">
+          <label for="roomName">Raumname</label>
+          <input id="roomName" name="roomName" type="text" placeholder="z. B. Arbeitszimmer" required />
+          <button class="primary-button" type="submit">Raum hinzufügen</button>
+        </form>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="deviceModalBackdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="deviceModalTitle">
+        <button class="modal-close" id="deviceModalClose" type="button" aria-label="Schließen">×</button>
+        <h2 id="deviceModalTitle">Neues Gerät</h2>
+        <form id="deviceForm">
+          <button class="bluetooth-button" type="button" id="bluetoothScanButton">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></svg>
+            <span>Gerät per Bluetooth suchen</span>
+          </button>
+          <p class="bluetooth-status" id="bluetoothStatus" role="status">Bluetooth wird erst nach Auswahl eines Geräts aktiviert.</p>
+          <label for="deviceName">Gerätename</label>
+          <input id="deviceName" name="deviceName" type="text" placeholder="z. B. Stehlampe" required />
+          <label for="deviceRoom">Raum</label>
+          <select id="deviceRoom" name="deviceRoom">
+            <option>Wohnzimmer</option>
+            <option>Küche</option>
+            <option>Schlafzimmer</option>
+            <option>Badezimmer</option>
+          </select>
+          <label for="deviceCategory">Kategorie</label>
+          <select id="deviceCategory" name="deviceCategory">
+            <option value="licht">Licht</option>
+            <option value="klima">Klima</option>
+            <option value="unterhaltung">Unterhaltung</option>
+            <option value="sicherheit">Sicherheit</option>
+            <option value="sonstiges">Sonstiges</option>
+          </select>
+          <button class="primary-button" type="submit">Gerät hinzufügen</button>
+        </form>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
