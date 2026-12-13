@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e3326">
+<title>Russisch lernen – Weihnachts-Edition</title>
+<meta name="claude:search" content="Weihnachtliche Lern-App für Russisch auf Deutsch mit Karteikarten nach dem Leitner-System, Quiz, Nachsprech-Übungen, Alphabet und Wörterliste. Ein Adventskalender öffnet jeden Tag ein russisches Weihnachtswort. Dunkelgrüne Winternacht mit Schneefall, Lichterkette und einer verschneiten russischen Stadt. Ähnlich einem Vokabeltrainer oder Sprachkurs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pine:#0e3326;--pine2:#15473a;--red:#c8102e;--gold:#f2c14e;--gold2:#9a6b14;--snow:#fffdf8;--ink:#1c2a24;--muted:#56655d;--line:#e7e1d4;--ok:#1d7a4a;--okbg:#e3f3e9;--bad:#b3261e;--badbg:#fde8e6;--soft:#f3efe4}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;min-height:100vh;background:var(--pine) radial-gradient(ellipse at top,#1d5c47 0,var(--pine) 65%) no-repeat;color:#f6f1e6;font:17px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--red);font-weight:700}
+header{position:relative;z-index:1;padding:30px 16px 14px;text-align:center}
+.lights{position:absolute;left:0;right:0;top:0;height:28px;display:flex;justify-content:space-around;background:linear-gradient(#3a3a3a,#3a3a3a) 0 6px/100% 2px no-repeat}
+.lights i{width:10px;height:15px;margin-top:8px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:tw 1.6s ease-in-out infinite alternate}
+.lights i:nth-child(4n+1){--c:#ff4b4b}.lights i:nth-child(4n+2){--c:#f2c14e;animation-delay:.4s}.lights i:nth-child(4n+3){--c:#4be08a;animation-delay:.8s}.lights i:nth-child(4n){--c:#5bb8ff;animation-delay:1.2s}
+@keyframes tw{to{opacity:.35;box-shadow:none}}
+h1{font-family:"Mountains of Christmas",Georgia,serif;font-size:clamp(36px,8vw,52px);line-height:1.05;margin:4px 0 0;color:#fff}
+.sub{margin:4px 0 0;color:var(--gold);font-weight:800}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:4px;padding:6px;background:rgba(10,38,29,.97);border-block:1px solid #24584a}
+nav button{flex:1;max-width:112px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border:0;border-radius:12px;background:none;color:#cfe3d9;font:700 .74rem/1.2 Nunito,system-ui,sans-serif;cursor:pointer}
+nav button svg{width:22px;height:22px}
+nav button.active{background:var(--red);color:#fff}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:16px 16px 56px}
+.card{background:var(--snow);color:var(--ink);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.28);margin-bottom:16px}
+.card.tight{padding:4px 14px}
+h2{font-size:1.35rem;line-height:1.2;margin:0 0 8px}
+h3{font-size:1.1rem;margin:20px 0 8px;color:#fff}
+.card h3{color:var(--ink);margin-top:4px}
+p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:.93rem}
+.hero{border-radius:18px;overflow:hidden;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.hero svg{display:block;width:100%;height:auto}
+.btn{font:inherit;font-weight:800;min-height:48px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.wide{width:100%}
+.btn.yes{background:var(--okbg);border-color:#a9d9bb;color:#14532d}
+.btn.no{background:var(--badbg);border-color:#f0c3bd;color:#7f1d1d}
+.btn small{display:block;font-weight:400;font-size:.8rem}
+.btn:focus-visible,nav button:focus-visible,.door:focus-visible,.letter:focus-visible,.speak:focus-visible,select:focus-visible,input:focus-visible,tr:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select,input{font:inherit;font-size:16px;width:100%;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+label{display:block;font-weight:800;font-size:.9rem;margin-bottom:10px}
+label select{margin-top:4px;font-weight:400}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 150px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.progress{height:10px;background:#e9e3d6;border-radius:6px;overflow:hidden;margin:6px 0 12px}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .4s}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin:6px 0 4px}
+.stats b{display:block;font-size:2rem;line-height:1.1;color:var(--red)}
+.stats span{font-size:.82rem;color:var(--muted)}
+.flash{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.front{min-height:150px;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;padding:8px 0}
+.level{width:100%;display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--muted);font-weight:700}
+.ask{font-size:.95rem;color:var(--muted);font-weight:700}
+.ru{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.15}
+.tr{color:var(--muted);font-size:1.1rem}
+.de{font-size:1.45rem;font-weight:800;line-height:1.25;color:var(--pine2)}
+.back{width:100%;border-top:2px dashed var(--line);padding-top:12px;margin-top:4px}
+.memo{background:#fff4d6;border-radius:12px;padding:10px 12px;font-size:.95rem;color:#4d3a00;margin:10px 0 0;text-align:left}
+.speak{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:var(--soft);color:var(--pine2);cursor:pointer;display:inline-grid;place-items:center}
+.speak svg{width:24px;height:24px}
+.speakrow{display:flex;gap:10px;justify-content:center;align-items:center;margin:8px 0}
+.options{display:grid;gap:10px;margin-top:14px}
+.options .btn{text-align:left;font-weight:700}
+.options .btn.ok{background:var(--okbg);border-color:var(--ok)}
+.options .btn.bad{background:var(--badbg);border-color:var(--bad)}
+.feedback{margin-top:12px;padding:12px 14px;border-radius:12px;font-weight:800}
+.feedback.ok{background:var(--okbg);color:#14532d}
+.feedback.bad{background:var(--badbg);color:#7f1d1d}
+.advent{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.door{aspect-ratio:1;padding:0;border-radius:10px;border:2px dashed rgba(255,255,255,.6);color:#fff;font:700 clamp(18px,4.5vw,26px)/1 "Mountains of Christmas",Georgia,serif;cursor:pointer}
+.door:nth-child(4n+1){background:var(--red)}.door:nth-child(4n+2){background:var(--pine2)}.door:nth-child(4n+3){background:var(--gold2)}.door:nth-child(4n){background:#7d1022}
+.door.open{background:var(--snow)!important;color:var(--red);border:2px solid var(--gold)}
+.door.locked{filter:saturate(.6) brightness(.85)}
+.reveal{margin-top:14px;background:var(--soft);border-radius:14px;padding:14px}
+.reveal .top{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.method{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.method .n{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+.method p{margin:4px 0 0}
+.method .app{color:var(--pine2);font-weight:700}
+.method a{font-size:.85rem;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.letter{font:inherit;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;color:var(--ink)}
+.letter b{display:block;font-size:1.9rem;line-height:1.2}
+.letter small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3}
+table{width:100%;border-collapse:collapse}
+td{padding:9px 6px;border-bottom:1px solid #eee;vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr[data-say]{cursor:pointer}
+tr[data-say]:hover{background:var(--soft)}
+.r{font-weight:800}
+td.lv{color:var(--gold2);font-size:.75rem;white-space:nowrap;text-align:right}
+.note{background:#fff4d6;color:#4d3a00}
+.snow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,110vh)}}
+@media (max-width:420px){td{padding:8px 3px;font-size:.92rem}.stats b{font-size:1.7rem}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}.lights i{animation:none}.progress div{transition:none}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<header>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <h1>Russisch lernen</h1>
+  <p class="sub">Weihnachts-Edition · С Рождеством!</p>
+</header>
+<nav aria-label="Bereiche">
+  <button class="active" data-tab="start"><svg class="i" viewBox="0 0 24 24"><path d="M12 2 7 9h3l-5 6h4l-4 5h14l-4-5h4l-5-6h3z"/><path d="M12 20v3"/></svg>Start</button>
+  <button data-tab="learn"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg>Lernen</button>
+  <button data-tab="quiz"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5V14M12 17.5h.01"/></svg>Quiz</button>
+  <button data-tab="speak"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/><path d="M8 10h8"/></svg>Sprechen</button>
+  <button data-tab="abc"><svg viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor" font-family="Nunito,system-ui,sans-serif">Я</text></svg>ABC</button>
+  <button data-tab="list"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Wörter</button>
+</nav>
+
+<main>
+  <!-- START -->
+  <section id="start">
+    <div class="hero">
+      <svg viewBox="0 0 640 300" role="img" aria-label="Verschneite russische Stadt mit Zwiebelturm-Kirche, Tannenbaum und Schneemann bei Nacht">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08213a"/><stop offset="1" stop-color="#1b4f5c"/></linearGradient></defs>
+        <rect width="640" height="300" fill="url(#sky)"/>
+        <circle cx="560" cy="60" r="26" fill="#fdf1c7"/>
+        <g fill="#fff"><circle cx="60" cy="40" r="1.8"/><circle cx="150" cy="72" r="1.4"/><circle cx="240" cy="30" r="1.8"/><circle cx="410" cy="55" r="1.4"/><circle cx="440" cy="22" r="1.8"/><circle cx="490" cy="98" r="1.3"/><circle cx="615" cy="125" r="1.6"/><circle cx="25" cy="115" r="1.4"/><circle cx="210" cy="110" r="1.2"/><circle cx="380" cy="100" r="1.3"/></g>
+        <path d="M0 215C120 180 230 200 330 210S520 185 640 205V300H0Z" fill="#dfeaf0"/>
+        <rect x="80" y="150" width="120" height="75" fill="#2f4a6b"/>
+        <rect x="122" y="110" width="36" height="42" fill="#34527a"/>
+        <rect x="86" y="128" width="22" height="24" fill="#34527a"/><rect x="172" y="128" width="22" height="24" fill="#34527a"/>
+        <path d="M140 55C122 74 112 88 118 110H162C168 88 158 74 140 55Z" fill="#f2c14e"/>
+        <path d="M97 96C88 106 84 116 87 128H107C110 116 106 106 97 96ZM183 96C174 106 170 116 173 128H193C196 116 192 106 183 96Z" fill="#c8102e"/>
+        <path d="M140 36V56M133 44H147M97 82V96M92 88H102M183 82V96M178 88H188" stroke="#f2c14e" stroke-width="3"/>
+        <g fill="#ffd66b"><rect x="132" y="122" width="16" height="20" rx="8"/><rect x="92" y="168" width="14" height="22" rx="7"/><rect x="174" y="168" width="14" height="22" rx="7"/></g>
+        <rect x="130" y="195" width="20" height="30" rx="10" fill="#1d2f45"/>
+        <g fill="#fff"><rect x="76" y="146" width="128" height="7" rx="3"/><rect x="83" y="125" width="28" height="5" rx="2"/><rect x="169" y="125" width="28" height="5" rx="2"/><rect x="119" y="107" width="42" height="5" rx="2"/></g>
+        <rect x="440" y="175" width="70" height="50" fill="#7a3b2e"/><rect x="495" y="145" width="10" height="24" fill="#5c2a21"/>
+        <path d="M432 178 475 140 518 178Z" fill="#fff"/><rect x="465" y="190" width="18" height="18" fill="#ffd66b"/>
+        <rect x="525" y="185" width="60" height="40" fill="#3b5d3a"/><path d="M518 188 555 155 592 188Z" fill="#fff"/><rect x="546" y="197" width="16" height="14" fill="#ffd66b"/>
+        <path d="M320 70 285 125H355Z" fill="#1f7a4a"/><path d="M320 100 270 165H370Z" fill="#1a6b41"/><path d="M320 135 255 210H385Z" fill="#155c37"/>
+        <rect x="311" y="208" width="18" height="22" fill="#5a3a22"/>
+        <path d="M320 52 323.5 61.1 333.3 61.7 325.7 67.9 328.2 77.3 320 72 311.8 77.3 314.3 67.9 306.7 61.7 316.5 61.1Z" fill="#f2c14e"/>
+        <g><circle cx="305" cy="115" r="5" fill="#ff4b4b"/><circle cx="335" cy="112" r="5" fill="#f2c14e"/><circle cx="295" cy="150" r="5" fill="#f2c14e"/><circle cx="345" cy="155" r="5" fill="#ff4b4b"/><circle cx="320" cy="145" r="5" fill="#5bb8ff"/><circle cx="280" cy="195" r="5" fill="#ff4b4b"/><circle cx="310" cy="190" r="5" fill="#f2c14e"/><circle cx="345" cy="195" r="5" fill="#5bb8ff"/><circle cx="365" cy="198" r="5" fill="#f2c14e"/></g>
+        <rect x="262" y="212" width="30" height="22" fill="#c8102e"/><rect x="274" y="212" width="6" height="22" fill="#f2c14e"/>
+        <rect x="345" y="215" width="26" height="19" fill="#2f6fb0"/><rect x="355" y="215" width="6" height="19" fill="#f2c14e"/>
+        <path d="M0 232C150 220 300 236 440 228S600 222 640 230V300H0Z" fill="#fff"/>
+        <circle cx="470" cy="252" r="17" fill="#fff" stroke="#d5e2ea" stroke-width="2"/><circle cx="470" cy="226" r="11" fill="#fff" stroke="#d5e2ea" stroke-width="2"/>
+        <circle cx="466" cy="223" r="1.6" fill="#1c2a24"/><circle cx="474" cy="223" r="1.6" fill="#1c2a24"/><path d="M470 227 481 229 470 230Z" fill="#f08a24"/>
+        <text x="320" y="283" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-weight="800" font-size="24" fill="#c8102e">С Рождеством и с Новым годом!</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h2>Dein Tag</h2>
+      <div class="stats">
+        <div><b id="stStreak">0</b><span>Tage in Folge</span></div>
+        <div><b id="stToday">0/20</b><span>Karten heute</span></div>
+        <div><b id="stDue">0</b><span>fällig</span></div>
+      </div>
+      <div class="progress"><div id="goalBar"></div></div>
+      <p class="muted" id="goalMsg"></p>
+      <p class="muted" id="stWords"></p>
+      <button class="btn red wide" data-go="learn">Jetzt lernen</button>
+    </div>
+
+    <div class="card note" id="voiceNote" hidden>
+      <p><b>Vorlesen geht auf diesem Gerät vielleicht nicht.</b> Es wurde keine russische Stimme gefunden. Du kannst in den Einstellungen deines Geräts unter Sprachausgabe die Sprache Russisch hinzufügen.</p>
+    </div>
+
+    <div class="card">
+      <h2>Adventskalender</h2>
+      <p class="muted">Jeden Tag im Dezember geht ein Türchen auf, mit einem russischen Wort zu Weihnachten und Neujahr.</p>
+      <div class="advent" id="advent"></div>
+      <div class="reveal" id="adventBox" hidden aria-live="polite"></div>
+    </div>
+
+    <div class="card">
+      <h2>So lernst du am schnellsten</h2>
+      <p class="muted">Diese sechs Methoden sind gut erforscht. Die App nutzt alle davon.</p>
+      <div id="methods"></div>
+    </div>
+  </section>
+
+  <!-- LERNEN -->
+  <section id="learn" hidden>
+    <div class="card">
+      <label>Neue Wörter aus diesem Thema
+        <select id="newTopic"></select>
+      </label>
+      <p class="muted" id="lnStats"></p>
+      <div class="progress"><div id="lnBar"></div></div>
+    </div>
+
+    <div class="card flash" id="lnCard">
+      <div class="level"><span id="lnLevel"></span><span id="lnDir"></span></div>
+      <div class="front" id="lnFrontBox">
+        <div class="ask" id="lnAsk"></div>
+        <div id="lnFront"></div>
+        <div class="tr" id="lnFrontTr"></div>
+      </div>
+      <div class="back" id="lnBack" hidden>
+        <div id="lnBackMain"></div>
+        <div class="tr" id="lnBackTr"></div>
+        <p class="memo" id="lnTip" hidden></p>
+      </div>
+      <div class="speakrow"><button class="speak" id="lnSpeak" aria-label="Vorlesen"></button></div>
+      <button class="btn red wide" id="lnShow">Antwort zeigen</button>
+      <div class="two" id="lnRate" hidden style="width:100%">
+        <button class="btn no" id="lnNo">Nochmal<small>kommt gleich wieder</small></button>
+        <button class="btn yes" id="lnYes">Gewusst<small id="lnNext"></small></button>
+      </div>
+    </div>
+
+    <div class="card" id="lnDone" hidden>
+      <h2>Fertig für heute!</h2>
+      <p id="lnDoneMsg"></p>
+      <button class="btn red wide" id="moreNew">10 neue Wörter dazunehmen</button>
+    </div>
+    <p class="muted" style="color:#cfe3d9">Am Computer: Leertaste deckt auf, 1 = Nochmal, 2 = Gewusst.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" hidden>
+    <div class="card">
+      <div class="row">
+        <label>Thema <select id="qTopic"></select></label>
+        <label>Richtung
+          <select id="qDir"><option value="ru">Russisch → Deutsch</option><option value="de">Deutsch → Russisch</option></select>
+        </label>
+      </div>
+    </div>
+    <div class="card" id="qBox">
+      <p class="muted" id="qCount"></p>
+      <div class="progress"><div id="qBar"></div></div>
+      <p class="ask" id="qAsk"></p>
+      <div class="speakrow" style="justify-content:flex-start"><div id="qWord"></div><button class="speak" id="qSpeak" aria-label="Vorlesen"></button></div>
+      <div class="tr" id="qTr"></div>
+      <div class="options" id="qOpts"></div>
+      <div class="feedback" id="qFeedback" hidden aria-live="polite"></div>
+      <button class="btn red wide" id="qNext" hidden style="margin-top:14px">Weiter</button>
+    </div>
+    <div class="card" id="qDone" hidden style="text-align:center">
+      <div id="qStars" style="font-size:2.6rem;color:var(--gold2);letter-spacing:.1em"></div>
+      <h2 id="qResult"></h2>
+      <p class="muted" id="qResultTip"></p>
+      <button class="btn red wide" id="qAgain">Neue Runde</button>
+    </div>
+    <div class="card" id="qEmpty" hidden>
+      <p>Für „Meine Wörter“ brauchst du mindestens 4 angefangene Wörter. Lerne zuerst ein paar Karten im Bereich „Lernen“.</p>
+    </div>
+  </section>
+
+  <!-- SPRECHEN -->
+  <section id="speak" hidden>
+    <div class="card">
+      <h2>Nachsprechen (Shadowing)</h2>
+      <p>1. Hör dir den Satz <b>langsam</b> an und lies mit.<br>2. Sprich ihn nach jedem Hören <b>laut nach</b>.<br>3. Drück auf <b>3× hintereinander</b> und sprich <b>gleichzeitig</b> mit, wie ein Schatten.</p>
+      <p class="muted">Die App hört dir nicht zu, sie spricht nur vor. Sprich trotzdem laut mit, das ist der Trick.</p>
+    </div>
+    <div class="card flash">
+      <p class="muted" id="spCount"></p>
+      <div class="ru" id="spRu"></div>
+      <div class="tr" id="spTr"></div>
+      <div class="de" id="spDe" style="margin-top:8px"></div>
+      <div class="two" style="width:100%;margin-top:14px">
+        <button class="btn" id="spSlow">Langsam</button>
+        <button class="btn" id="spNormal">Normal</button>
+      </div>
+      <button class="btn red wide" id="spShadow" style="margin-top:10px">3× hintereinander</button>
+      <div class="two" style="width:100%;margin-top:10px">
+        <button class="btn" id="spPrev">Zurück</button>
+        <button class="btn" id="spNextBtn">Nächster Satz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALPHABET -->
+  <section id="abc" hidden>
+    <div class="card">
+      <h2>Das Alphabet: 33 Buchstaben</h2>
+      <p>Tippe auf einen Buchstaben. Du hörst ein Beispielwort, die Aussprache steht darunter.</p>
+      <p class="muted">Lerne zuerst die <b>falschen Freunde</b>: Sie sehen aus wie unsere Buchstaben, klingen aber anders.</p>
+    </div>
+    <div id="letterGroups"></div>
+  </section>
+
+  <!-- WÖRTER -->
+  <section id="list" hidden>
+    <div class="card">
+      <input id="search" type="search" placeholder="Suchen, z. B. „danke“ oder „спасибо“" aria-label="Wörter suchen">
+      <p class="muted" style="margin:8px 0 0">Tippe auf eine Zeile zum Anhören. Die Sterne zeigen deine Stufe (bis 6).</p>
+    </div>
+    <div id="wordTable"></div>
+  </section>
+</main>
+
+<script>
+// ================= Daten =================
+// Aussprache: Die GROSS geschriebene Silbe wird betont.
+const LETTER_GROUPS = [
+  ["Wie im Deutschen", "Sehen aus und klingen fast wie bei uns.", [
+    ["А а","a","мама","MAma"],["К к","k","кот","kot"],["М м","m","мир","mir"],["О о","o","дом","dom"],["Т т","t","там","tam"]]],
+  ["Falsche Freunde", "Sehen bekannt aus, klingen aber anders. Die sind am wichtigsten!", [
+    ["В в","w, nicht b","вода","waDA"],["Е е","je, nicht e","нет","njet"],["Н н","n, nicht h","нос","nos"],["Р р","gerolltes r, nicht p","рыба","RYba"],["С с","s, nicht k","сок","sok"],["У у","u, nicht y","суп","sup"],["Х х","ch wie in „Bach“, nicht x","хлеб","chljep"]]],
+  ["Neue Buchstaben", "Gibt es im Deutschen nicht. Merk dir zu jedem das Beispielwort.", [
+    ["Б б","b","брат","brat"],["Г г","g","год","got"],["Д д","d","да","da"],["Ё ё","jo","ёлка","JOLka"],["Ж ж","weiches sch wie in „Journal“","жена","schiNA"],["З з","weiches s wie in „Sonne“","зима","siMA"],["И и","i","и","i"],["Й й","kurzes j","мой","moj"],["Л л","l","лето","LJEta"],["П п","p","папа","PApa"],["Ф ф","f","фото","FOta"],["Ц ц","z","цирк","zirk"],["Ч ч","tsch","чай","tschaj"],["Ш ш","sch","школа","SCHKOla"],["Щ щ","langes, weiches sch","ещё","jeSCHTSCHO"],["Ы ы","dumpfes i, Zunge weiter hinten","мы","my"],["Э э","e wie in „Ecke“","это","Eta"],["Ю ю","ju","юг","juk"],["Я я","ja","я","ja"],["Ь ь","Weichzeichen, stumm: macht den Laut davor weich","соль","sol"],["Ъ ъ","Hartzeichen, stumm und selten","съесть","sjest"]]]
+];
+
+// Adventskalender = Thema „Weihnachten & Neujahr“, Türchen 1–24 in dieser Reihenfolge
+const XMAS = [
+  ["снег","snjek","Schnee"],["мороз","maROS","Frost"],["варежки","WAreschki","Fäustlinge"],["санки","SANki","Schlitten"],
+  ["каток","kaTOK","Eisbahn"],["снеговик","snigaWIK","Schneemann"],["свеча","swiTSCHA","Kerze"],["звезда","swjisDA","Stern"],
+  ["ангел","ANgjel","Engel"],["колокольчик","kalaKOLtschik","Glöckchen"],["игрушка","iGRUSCHka","Spielzeug, auch Christbaumschmuck"],["подарок","paDArak","Geschenk"],
+  ["мандарин","mandaRIN","Mandarine"],["шампанское","schamPANskaje","Sekt"],["салат оливье","saLAT aliWJE","Olivier-Salat"],["праздник","PRASnik","Fest, Feiertag"],
+  ["ёлка","JOLka","Tannenbaum"],["Снегурочка","sniGUratschka","Snegurotschka, das Schneemädchen"],["Дед Мороз","djet maROS","Väterchen Frost"],["Новый год","NOwy got","Neujahr"],
+  ["Желаю счастья!","schiLAju SCHTSCHAstja","Ich wünsche dir Glück!"],["С праздником!","s PRASnikam","Schöne Feiertage!"],["С Новым годом!","s NOwym GOdam","Frohes neues Jahr!"],["С Рождеством!","s raschdistWOM","Frohe Weihnachten!"]
+];
+
+// [Russisch, Aussprache, Deutsch] – Themen in Lernreihenfolge: häufigste Wörter zuerst
+const VOCAB = {
+  "Die wichtigsten Wörter": [
+    ["я","ja","ich"],["ты","ty","du"],["он","on","er"],["она","aNA","sie (eine Frau)"],["мы","my","wir"],["вы","wy","ihr / Sie (höflich)"],["они","aNI","sie (mehrere)"],
+    ["да","da","ja"],["нет","njet","nein"],["не","nje","nicht"],["и","i","und"],["а","a","und / aber (Gegensatz)"],["но","no","aber"],["или","ILi","oder"],
+    ["это","Eta","das (ist)"],["что","schto","was"],["кто","kto","wer"],["где","gdje","wo"],["когда","kagDA","wann"],["почему","patschiMU","warum"],["как","kak","wie"],["сколько","SKOLka","wie viel"],
+    ["в","w","in"],["на","na","auf"],["с","s","mit"],["у","u","bei"],["из","is","aus"],["для","dlja","für"],["без","bjes","ohne"],
+    ["здесь","sdjes","hier"],["там","tam","dort"],["сейчас","sejTSCHAS","jetzt"],["всегда","fsigDA","immer"],["очень","Otschen","sehr"],["тоже","TOsche","auch"],["уже","uSCHE","schon"],["ещё","jeSCHTSCHO","noch"],["только","TOLka","nur"],
+    ["много","MNOga","viel"],["мало","MAla","wenig"],["хорошо","charaSCHO","gut"],["плохо","PLOcha","schlecht"],["можно","MOSCHna","man darf / darf ich?"],["нужно","NUSCHna","man muss / es ist nötig"],
+    ["мой","moj","mein"],["твой","twoj","dein"],["всё","fsjo","alles"],["все","fsje","alle"],
+    ["человек","tschilaWJEK","Mensch"],["время","WRJEmja","Zeit"],["год","got","Jahr"],["день","djen","Tag"],["жизнь","schisn","Leben"],["работа","raBOta","Arbeit"],["деньги","DJENgi","Geld"],
+    ["большой","balSCHOJ","groß"],["маленький","MAlenki","klein"],["новый","NOwy","neu"],["старый","STAry","alt"],
+    ["быть","byt","sein"],["есть","jest","es gibt / (ich) habe"],["знать","snat","wissen"],["хотеть","chaTJET","wollen"],["мочь","motsch","können"],["говорить","gawaRIT","sprechen"],["сказать","skaSAT","sagen"],["видеть","WIdjet","sehen"],["думать","DUmat","denken"],["понимать","paniMAT","verstehen"],["делать","DJElat","machen"],["идти","itTI","gehen"],["жить","schit","leben / wohnen"],["работать","raBOtat","arbeiten"],["любить","ljuBIT","lieben / mögen"],["дать","dat","geben"]
+  ],
+  "Sätze für den Alltag": [
+    ["Я не понимаю.","ja nje paniMAju","Ich verstehe nicht."],["Говорите медленнее, пожалуйста.","gawaRItje MJEDlenneje, paSCHAlusta","Sprechen Sie bitte langsamer."],
+    ["Вы говорите по-немецки?","wy gawaRItje pa-niMJEZki?","Sprechen Sie Deutsch?"],["Я немного говорю по-русски.","ja nimNOga gawaRJU pa-RUSki","Ich spreche ein bisschen Russisch."],
+    ["Как тебя зовут?","kak tiBJA saWUT?","Wie heißt du?"],["Меня зовут …","miNJA saWUT …","Ich heiße …"],["Очень приятно!","Otschen priJATna","Freut mich!"],
+    ["Я из Германии.","ja is gerMAnii","Ich komme aus Deutschland."],["Сколько стоит?","SKOLka STOit?","Wie viel kostet das?"],["Где туалет?","gdje tuaLJET?","Wo ist die Toilette?"],
+    ["Я хочу …","ja chaTSCHU …","Ich möchte …"],["Можно …?","MOSCHna …?","Darf ich …? / Kann ich … haben?"],["Я не знаю.","ja nje SNAju","Ich weiß nicht."],
+    ["Всё хорошо.","fsjo charaSCHO","Alles gut."],["Конечно!","kaNJESCHna","Natürlich!"],["Ничего.","nitschiWO","Macht nichts. / Nichts."],["Давай!","daWAJ","Los! / Komm!"],
+    ["Помогите!","pamaGItje","Hilfe!"],["Я тебя люблю.","ja tiBJA ljuBLJU","Ich liebe dich."]
+  ],
+  "Weihnachten & Neujahr": XMAS,
+  "Begrüßung & Höflichkeit": [
+    ["привет","priWJET","hallo"],["здравствуйте","SDRASTwujtje","guten Tag (höflich)"],["доброе утро","DObraje Utra","guten Morgen"],["добрый вечер","DObry WJEtscher","guten Abend"],["спокойной ночи","spaKOJnaj NOtschi","gute Nacht"],
+    ["пока","paKA","tschüss"],["до свидания","da swiDAnija","auf Wiedersehen"],["спасибо","spaSSIba","danke"],["пожалуйста","paSCHAlusta","bitte"],["извините","iswiNItje","Entschuldigung"],["как дела?","kak diLA?","wie geht's?"],["нормально","narMALna","ganz gut / normal"]
+  ],
+  "Zahlen": [
+    ["ноль","nol","null"],["один","aDIN","eins"],["два","dwa","zwei"],["три","tri","drei"],["четыре","tschiTYrje","vier"],["пять","pjat","fünf"],["шесть","schest","sechs"],["семь","sjem","sieben"],["восемь","WOsjem","acht"],["девять","DJEwjat","neun"],["десять","DJEsjat","zehn"],["сто","sto","hundert"],["тысяча","TYsjatscha","tausend"]
+  ],
+  "Familie & Menschen": [
+    ["мама","MAma","Mama"],["папа","PApa","Papa"],["брат","brat","Bruder"],["сестра","sistRA","Schwester"],["сын","syn","Sohn"],["дочь","dotsch","Tochter"],["ребёнок","riBJOnak","Kind"],["бабушка","BAbuschka","Oma"],["дедушка","DJEduschka","Opa"],["муж","musch","Ehemann"],["жена","schiNA","Ehefrau"],["друг","druk","Freund"],["семья","simJA","Familie"]
+  ],
+  "Essen & Trinken": [
+    ["вода","waDA","Wasser"],["хлеб","chljep","Brot"],["чай","tschaj","Tee"],["кофе","KOfje","Kaffee"],["молоко","malaKO","Milch"],["сыр","syr","Käse"],["мясо","MJAsa","Fleisch"],["рыба","RYba","Fisch"],["яблоко","JAblaka","Apfel"],["суп","sup","Suppe"],["сок","sok","Saft"],["пиво","PIwa","Bier"],["вкусно","FKUSna","lecker"]
+  ],
+  "Zuhause": [
+    ["дом","dom","Haus"],["квартира","kwarTIra","Wohnung"],["комната","KOMnata","Zimmer"],["кухня","KUCHnja","Küche"],["окно","akNO","Fenster"],["дверь","dwjer","Tür"],["стол","stol","Tisch"],["стул","stul","Stuhl"],["кровать","kraWAT","Bett"],["свет","swjet","Licht"],["ключ","kljutsch","Schlüssel"],["сад","sat","Garten"]
+  ],
+  "Alltags-Verben": [
+    ["есть","jest","essen"],["пить","pit","trinken"],["спать","spat","schlafen"],["читать","tschiTAT","lesen"],["писать","piSSAT","schreiben"],["купить","kuPIT","kaufen"],["ехать","Jechat","fahren"],["смотреть","smaTRJET","schauen"],["слушать","SLUschat","zuhören"],["ждать","schdat","warten"],["звонить","swaNIT","anrufen"],["учить","uTSCHIT","lernen"]
+  ],
+  "Zeit & Wetter": [
+    ["сегодня","siWODnja","heute"],["завтра","SAFtra","morgen"],["вчера","fschiRA","gestern"],["утро","Utra","der Morgen"],["вечер","WJEtscher","Abend"],["ночь","notsch","Nacht"],["неделя","niDJElja","Woche"],["зима","siMA","Winter"],["лето","LJEta","Sommer"],["солнце","SONze","Sonne"],["дождь","doscht","Regen"],["холодно","CHOladna","es ist kalt"],["тепло","tipLO","es ist warm"]
+  ]
+};
+// Buchstaben als eigenes Thema: [Buchstabe, Beispielwort (Aussprache), Laut, Vorlese-Text]
+VOCAB["Buchstaben"] = LETTER_GROUPS.flatMap(g => g[2]).map(([l, p, w, wp]) => [l, `${w} (${wp})`, p, w]);
+
+// Merkhilfen (Schlüsselwort-Methode, verwandte Wörter) und Weihnachts-Wissen
+const TIPS = {
+  "я": "Falscher Freund! я heißt „ich“. „Ja“ heißt да.",
+  "да": "„Da!“ – „Ja, da ist es!“",
+  "нет": "„njet“ klingt wie „nett“, ist aber gar nicht nett: Nein!",
+  "вода": "„Ist Wasser da?“ – verwandt mit englisch „water“.",
+  "дом": "Ein Dom ist ein Haus, nämlich ein Gotteshaus.",
+  "брат": "Verwandt mit „Bruder“ (englisch „brother“).",
+  "сестра": "Klingt wie englisch „sister“.",
+  "сын": "Verwandt mit „Sohn“ (englisch „son“).",
+  "дочь": "Verwandt mit „Tochter“ (englisch „daughter“).",
+  "хлеб": "Verwandt mit „Laib“, wie ein Laib Brot.",
+  "молоко": "Verwandt mit „Milch“ und „melken“.",
+  "окно": "Kommt von око = Auge. Das Fenster ist das Auge des Hauses.",
+  "сад": "Denk an „Saat“, die säst du im Garten.",
+  "стул": "Klingt wie „Stuhl“.",
+  "работа": "Das Wort „Roboter“ kommt vom tschechischen robota = Arbeit. Roboter arbeiten!",
+  "новый": "Wie „Nova“ oder lateinisch „novus“ = neu.",
+  "знать": "Verwandt mit „kennen“ (englisch „know“).",
+  "видеть": "Wie „Video“, von lateinisch „videre“ = sehen.",
+  "ночь": "Verwandt mit „Nacht“ (englisch „night“).",
+  "солнце": "Klingt fast wie „Sonne“. Das л spricht man nicht.",
+  "два": "Klingt wie „zwei“ oder „Duo“.",
+  "три": "Klingt wie „drei“.",
+  "семь": "Verwandt mit „sieben“ (lateinisch „septem“).",
+  "десять": "Wie „Dezimal“, von lateinisch „decem“ = zehn.",
+  "снег": "Verwandt mit „Schnee“ (englisch „snow“).",
+  "мороз": "Дед Мороз heißt wörtlich „Großvater Frost“.",
+  "снеговик": "снег (Schnee) + Endung -овик = Schneemann.",
+  "ангел": "Klingt wie englisch „angel“.",
+  "подарок": "Steckt дар drin, ein altes Wort für Gabe.",
+  "мандарин": "Mandarinen gehören in Russland zu jedem Neujahrsfest.",
+  "салат оливье": "Steht an Silvester auf fast jedem russischen Tisch. Bei uns heißt er oft „Russischer Salat“.",
+  "шампанское": "Um Mitternacht an Silvester stößt man mit Sekt an.",
+  "ёлка": "Der Baum heißt meist новогодняя ёлка, also Neujahrsbaum.",
+  "Снегурочка": "Die Enkelin von Ded Moros. Sie begleitet ihn beim Verteilen der Geschenke.",
+  "Дед Мороз": "Er bringt in Russland die Geschenke, und zwar an Silvester, nicht an Heiligabend.",
+  "Новый год": "Neujahr ist in Russland das größte Familienfest des Jahres.",
+  "С Рождеством!": "Russisch-orthodoxe Weihnachten feiert man am 7. Januar."
+};
+
+const METHODS = [
+  ["Die häufigsten Wörter zuerst", "Wenige sehr häufige Wörter machen einen großen Teil jedes Textes aus. Im Englischen decken die 2.000 häufigsten Wortfamilien bis zu 80 % normaler Texte ab.", "Beim Lernen kommt zuerst das Thema „Die wichtigsten Wörter“.", "https://www.wikiwand.com/en/Word_frequency", "Word frequency (Übersicht)"],
+  ["Abfragen statt nochmal lesen", "Wer sich selbst abfragt, behält nach einer Woche deutlich mehr als jemand, der nur nochmal liest, obwohl sich Lesen sicherer anfühlt.", "Jede Karte zeigt erst die Frage. Du antwortest im Kopf und deckst dann auf. Dazu gibt es das Quiz.", "https://pubmed.ncbi.nlm.nih.gov/16507066/", "Roediger & Karpicke (2006)"],
+  ["Mit Abständen wiederholen", "Über mehrere Tage verteilt wiederholen wirkt viel stärker, als alles auf einmal zu pauken.", "Was du weißt, kommt nach 1, 3, 7, 14, 30 und 60 Tagen wieder. Was du nicht weißt, kommt gleich nochmal. Darum: lieber jeden Tag 20 Karten.", "https://link.springer.com/10.1007/s10648-020-09572-8", "Latimier u. a. (2021), Meta-Analyse"],
+  ["Eselsbrücken bauen", "Ein ähnlich klingendes Wort plus ein Bild im Kopf: Mit dieser Schlüsselwort-Methode lernten Testpersonen russische Vokabeln deutlich besser (Atkinson & Raugh, 1975).", "Bei vielen Wörtern steht auf der Rückseite eine Merkhilfe.", "https://link.springer.com/content/pdf/10.3758/s13421-019-00936-2.pdf", "Miyatsu & McDaniel (2019)"],
+  ["Erst verstehen, dann selbst sagen", "Ein Wort selbst hervorzubringen festigt es auf Dauer stärker, als es nur wiederzuerkennen.", "Ab Stufe 2 dreht sich die Karte um: Du siehst Deutsch und sagst das russische Wort.", "https://ies.ed.gov/use-work/awards/test-enhanced-learning-classroom", "IES-Projekt zum Testing-Effekt"],
+  ["Nachsprechen wie ein Schatten", "Beim Shadowing sprichst du gleichzeitig mit. Studien zeigen: Man spricht flüssiger und ist besser zu verstehen.", "Im Bereich „Sprechen“ übst du ganze Sätze.", "https://ora.ox.ac.uk/objects/uuid:3104cae1-3a6b-400a-b173-de44384238d2", "Übersichtsarbeit, Universität Oxford (2025)"]
+];
+
+// Selbst-Checks der Daten
+const ADVENT_ORDER = [13,6,20,2,17,9,24,4,11,19,1,15,8,22,5,12,18,3,23,10,16,7,21,14];
+console.assert(VOCAB["Buchstaben"].length === 33, "Alphabet muss 33 Buchstaben haben");
+console.assert(XMAS.length === 24, "Adventskalender braucht 24 Türchen");
+console.assert([...ADVENT_ORDER].sort((a, b) => a - b).join() === Array.from({ length: 24 }, (_, i) => i + 1).join(), "Türchen 1–24 je einmal");
+console.assert(Object.keys(TIPS).every(k => Object.values(VOCAB).flat().some(w => w[0] === k)), "Jede Merkhilfe gehört zu einem Wort");
+
+// ================= Hilfen =================
+const GOAL = 20, NEW_PER_DAY = 10, INT = [0, 1, 3, 7, 14, 30, 60]; // Tage bis zur nächsten Wiederholung je Stufe
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const dayAt = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
+const today = () => dayAt(0);
+const keyOf = w => w[0] + "|" + w[2]; // gleiches Wort, andere Bedeutung (есть) = eigene Karte
+const allWords = () => Object.values(VOCAB).flat();
+const SPK = '<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>';
+
+const STORE = "russisch-weihnacht-v1";
+let S = null;
+try { S = JSON.parse(localStorage.getItem(STORE)); } catch (e) { S = null; }
+S = Object.assign({ cards: {}, day: "", done: 0, fresh: 0, bonus: 0, streak: 0, goalDay: "", advent: [] }, S || {});
+function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* privat-Modus: läuft ohne Speichern weiter */ } }
+function rollDay() { if (S.day !== today()) { S.day = today(); S.done = 0; S.fresh = 0; S.bonus = 0; } }
+const streakNow = () => (S.goalDay === today() || S.goalDay === dayAt(-1)) ? S.streak : 0;
+const dueWords = () => { const t = today(); return allWords().filter(w => { const c = S.cards[keyOf(w)]; return c && c.d <= t; }); };
+
+function speak(text, rate = 0.8, queue = false) {
+  if (!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(text.replace(/…/g, ""));
+  u.lang = "ru-RU"; u.rate = rate;
+  const v = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith("ru"));
+  if (v) u.voice = v;
+  if (!queue) speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+const sayWord = w => speak(w[3] || w[0]);
+function checkVoice() {
+  const ok = "speechSynthesis" in window && speechSynthesis.getVoices().some(v => v.lang.toLowerCase().startsWith("ru"));
+  $("voiceNote").hidden = ok;
+}
+if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", checkVoice);
+setTimeout(checkVoice, 2000);
+
+// ================= Deko =================
+$("lights").innerHTML = "<i></i>".repeat(18);
+$("snow").innerHTML = Array.from({ length: 40 }, () => {
+  const s = 2 + Math.random() * 5;
+  return `<i style="left:${Math.random() * 100}%;width:${s}px;height:${s}px;animation-duration:${8 + Math.random() * 10}s;animation-delay:${-Math.random() * 18}s"></i>`;
+}).join("");
+document.querySelectorAll(".speak").forEach(b => b.innerHTML = SPK);
+
+// ================= Navigation =================
+function showTab(t) {
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== t);
+  if (t === "start") renderStart();
+  if (t === "learn") { rollDay(); if (!queue.length) buildQueue(); else renderCard(); }
+  if (t === "list") renderList();
+  scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => showTab(b.dataset.go));
+// Alles mit data-say spricht beim Antippen
+document.addEventListener("click", e => { const el = e.target.closest("[data-say]"); if (el) speak(el.dataset.say); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("tr[data-say]")) speak(e.target.dataset.say); });
+
+// ================= Start =================
+$("methods").innerHTML = METHODS.map(([t, why, app, url, src], i) =>
+  `<div class="method"><div class="n">${i + 1}</div><div><b>${esc(t)}</b><p>${esc(why)}</p><p class="app">In der App: ${esc(app)}</p><a href="${esc(url)}" target="_blank" rel="noopener">Quelle: ${esc(src)}</a></div></div>`).join("");
+
+function renderStart() {
+  rollDay();
+  $("stStreak").textContent = streakNow();
+  $("stToday").textContent = `${S.done}/${GOAL}`;
+  $("stDue").textContent = dueWords().length;
+  $("goalBar").style.width = Math.min(100, 100 * S.done / GOAL) + "%";
+  $("goalMsg").textContent = S.done >= GOAL ? "Tagesziel geschafft! Alles weitere ist Bonus." : `Noch ${GOAL - S.done} Karten bis zum Tagesziel.`;
+  const started = Object.keys(S.cards).length, solid = Object.values(S.cards).filter(c => c.b >= 4).length;
+  $("stWords").textContent = started ? `${started} Wörter angefangen, ${solid} davon sitzen schon fest (ab Stufe 4).` : "Du hast noch keine Wörter angefangen. Los geht's!";
+  renderAdvent();
+}
+
+// ================= Adventskalender =================
+const openUntil = () => { const d = new Date(); return d.getMonth() === 11 ? d.getDate() : 24; }; // außerhalb vom Dezember sind alle offen
+function renderAdvent() {
+  const until = openUntil();
+  $("advent").innerHTML = ADVENT_ORDER.map(n => {
+    const open = S.advent.includes(n);
+    return `<button class="door${open ? " open" : ""}${n > until ? " locked" : ""}" data-n="${n}" aria-label="Türchen ${n}${open ? ", schon geöffnet" : ""}">${n}</button>`;
+  }).join("");
+}
+$("advent").onclick = e => {
+  const b = e.target.closest(".door"); if (!b) return;
+  const n = +b.dataset.n, until = openUntil(), box = $("adventBox");
+  box.hidden = false;
+  if (n > until) {
+    const wait = n - until;
+    box.innerHTML = `<p><b>Türchen ${n}</b> geht erst am ${n}. Dezember auf. Noch ${wait} ${wait === 1 ? "Tag" : "Tage"} Geduld!</p>`;
+    return;
+  }
+  if (!S.advent.includes(n)) { S.advent.push(n); save(); b.classList.add("open"); }
+  const w = XMAS[n - 1], tip = TIPS[w[0]];
+  box.innerHTML = `<p class="muted">Türchen ${n}</p><div class="top"><div><div class="ru">${esc(w[0])}</div><div class="tr">${esc(w[1])}</div><div class="de">${esc(w[2])}</div></div><button class="speak" data-say="${esc(w[0])}" aria-label="Vorlesen">${SPK}</button></div>` +
+    (tip ? `<p class="memo">${esc(tip)}</p>` : "") +
+    `<p class="muted" style="margin:10px 0 0">Alle Wörter aus dem Kalender kannst du im Thema „Weihnachten & Neujahr“ lernen.</p>`;
+  speak(w[0]);
+};
+
+// ================= Lernen (Leitner-System) =================
+const topicNames = Object.keys(VOCAB);
+$("newTopic").innerHTML = topicNames.map(t => `<option>${esc(t)}</option>`).join("");
+$("qTopic").innerHTML = ["Alle", "Meine Wörter", ...topicNames].map(t => `<option>${esc(t)}</option>`).join("");
+$("qTopic").value = "Die wichtigsten Wörter";
+
+let queue = [], revealed = false;
+function buildQueue() {
+  rollDay();
+  const room = Math.max(0, NEW_PER_DAY + S.bonus - S.fresh);
+  const fresh = VOCAB[$("newTopic").value].filter(w => !S.cards[keyOf(w)]).slice(0, room);
+  queue = shuffle([...dueWords(), ...fresh]); // fällige Wörter aus allen Themen gemischt
+  renderCard();
+}
+function renderCard() {
+  rollDay();
+  $("lnStats").textContent = `Heute ${S.done} von ${GOAL} Karten${S.done >= GOAL ? " – Tagesziel geschafft!" : ""} · noch ${queue.length} in dieser Runde`;
+  $("lnBar").style.width = Math.min(100, 100 * S.done / GOAL) + "%";
+  const empty = !queue.length;
+  $("lnCard").hidden = empty; $("lnDone").hidden = !empty;
+  if (empty) {
+    const left = VOCAB[$("newTopic").value].filter(w => !S.cards[keyOf(w)]).length;
+    $("lnDoneMsg").textContent = left
+      ? `Alles Fällige ist wiederholt. Du kannst noch neue Wörter aus „${$("newTopic").value}“ dazunehmen oder morgen weitermachen.`
+      : `Alle Wörter aus „${$("newTopic").value}“ hast du schon angefangen. Wähle oben ein neues Thema!`;
+    $("moreNew").hidden = !left;
+    return;
+  }
+  const w = queue[0], c = S.cards[keyOf(w)], b = c ? c.b : 0, prod = b >= 2;
+  revealed = false;
+  $("lnLevel").textContent = c ? `Stufe ${b} von 6` : "Neues Wort";
+  $("lnDir").textContent = prod ? "Deutsch → Russisch" : "Russisch → Deutsch";
+  $("lnAsk").textContent = prod ? "Wie sagt man das auf Russisch? Sag es laut!" : "Was heißt das? Erst im Kopf antworten!";
+  $("lnFront").textContent = prod ? w[2] : w[0];
+  $("lnFront").className = prod ? "de" : "ru";
+  $("lnFrontTr").textContent = prod ? "" : w[1];
+  $("lnBackMain").textContent = prod ? w[0] : w[2];
+  $("lnBackMain").className = prod ? "ru" : "de";
+  $("lnBackTr").textContent = prod ? w[1] : "";
+  const tip = TIPS[w[0]];
+  $("lnTip").hidden = !tip; $("lnTip").textContent = tip ? "Merkhilfe: " + tip : "";
+  const days = INT[Math.min(b + 1, 6)];
+  $("lnNext").textContent = days === 1 ? "wieder: morgen" : `wieder: in ${days} Tagen`;
+  $("lnBack").hidden = true; $("lnRate").hidden = true; $("lnShow").hidden = false;
+  $("lnSpeak").hidden = prod; // beim Selbst-Sagen würde Vorlesen die Antwort verraten
+  if (!prod) sayWord(w);
+}
+function reveal() {
+  if (revealed || !queue.length) return;
+  revealed = true;
+  $("lnBack").hidden = false; $("lnRate").hidden = false; $("lnShow").hidden = true; $("lnSpeak").hidden = false;
+  sayWord(queue[0]);
+  $("lnYes").focus();
+}
+function rate(ok) {
+  if (!revealed || !queue.length) return;
+  rollDay();
+  const w = queue.shift(), k = keyOf(w), c = S.cards[k];
+  if (!c) S.fresh++;
+  if (++S.done === GOAL) { S.streak = S.goalDay === dayAt(-1) ? S.streak + 1 : 1; S.goalDay = today(); }
+  if (ok) { const b = Math.min((c ? c.b : 0) + 1, 6); S.cards[k] = { b, d: dayAt(INT[b]) }; }
+  else { S.cards[k] = { b: 0, d: today() }; queue.splice(Math.min(3, queue.length), 0, w); }
+  save(); renderCard();
+}
+$("lnFrontBox").onclick = reveal;
+$("lnShow").onclick = reveal;
+$("lnYes").onclick = () => rate(true);
+$("lnNo").onclick = () => rate(false);
+$("lnSpeak").onclick = () => sayWord(queue[0]);
+$("newTopic").onchange = buildQueue;
+$("moreNew").onclick = () => { S.bonus += 10; save(); buildQueue(); };
+document.addEventListener("keydown", e => {
+  if ($("learn").hidden || e.target.matches("input, select, textarea") || !queue.length) return;
+  if (!revealed && (e.key === " " || e.key === "Enter")) { e.preventDefault(); reveal(); }
+  else if (revealed && e.key === "1") rate(false);
+  else if (revealed && e.key === "2") rate(true);
+});
+
+// ================= Quiz =================
+const ROUND = 10;
+let round = [], qi = 0, score = 0, q;
+function quizPool() {
+  const t = $("qTopic").value;
+  if (t === "Alle") return allWords();
+  if (t === "Meine Wörter") return allWords().filter(w => S.cards[keyOf(w)]);
+  return VOCAB[t];
+}
+function newRound() {
+  const pool = quizPool();
+  $("qDone").hidden = true;
+  $("qEmpty").hidden = pool.length >= 4; $("qBox").hidden = pool.length < 4;
+  if (pool.length < 4) return;
+  round = shuffle(pool).slice(0, ROUND); qi = 0; score = 0;
+  showQuestion();
+}
+function showQuestion() {
+  const toDe = $("qDir").value === "ru";
+  q = round[qi];
+  $("qCount").textContent = `Frage ${qi + 1} von ${round.length} · ${score} richtig`;
+  $("qBar").style.width = (100 * qi / round.length) + "%";
+  $("qAsk").textContent = toDe ? "Was bedeutet das?" : "Wie sagt man das auf Russisch?";
+  $("qWord").textContent = toDe ? q[0] : q[2];
+  $("qWord").className = toDe ? "ru" : "de";
+  $("qTr").textContent = toDe ? q[1] : "";
+  $("qSpeak").hidden = !toDe;
+  $("qFeedback").hidden = true; $("qNext").hidden = true;
+  // Falsche Antworten: andere Bedeutung und anderes Wort, damit keine zwei gleich aussehen
+  const differs = w => w[2] !== q[2] && w[0] !== q[0];
+  let src = quizPool().filter(differs);
+  if (src.length < 3) src = allWords().filter(differs);
+  $("qOpts").innerHTML = "";
+  shuffle([q, ...shuffle(src).slice(0, 3)]).forEach(w => {
+    const b = document.createElement("button");
+    b.className = "btn"; b.textContent = toDe ? w[2] : `${w[0]}  (${w[1]})`;
+    b.dataset.right = w === q;
+    b.onclick = () => answer(b, w);
+    $("qOpts").append(b);
+  });
+  if (toDe) sayWord(q);
+}
+function answer(btn, w) {
+  const right = w === q, k = keyOf(q);
+  [...$("qOpts").children].forEach(b => { b.disabled = true; if (b.dataset.right === "true") b.classList.add("ok"); });
+  if (right) score++;
+  else { btn.classList.add("bad"); if (S.cards[k]) { S.cards[k] = { b: 0, d: today() }; save(); } }
+  const fb = $("qFeedback");
+  fb.hidden = false;
+  fb.className = "feedback " + (right ? "ok" : "bad");
+  fb.textContent = (right ? "Richtig! " : "Leider falsch. Richtig ist: ") + `${q[0]} (${q[1]}) = ${q[2]}`;
+  $("qCount").textContent = `Frage ${qi + 1} von ${round.length} · ${score} richtig`;
+  $("qNext").textContent = qi + 1 < round.length ? "Weiter" : "Ergebnis ansehen";
+  $("qNext").hidden = false; $("qNext").focus();
+  sayWord(q);
+}
+$("qNext").onclick = () => {
+  if (++qi < round.length) return showQuestion();
+  const pct = score / round.length;
+  $("qBox").hidden = true; $("qDone").hidden = false;
+  $("qStars").textContent = pct >= .9 ? "★★★" : pct >= .6 ? "★★" : pct >= .3 ? "★" : "☆";
+  $("qResult").textContent = `${score} von ${round.length} richtig`;
+  $("qResultTip").textContent = pct === 1 ? "Perfekt! Probier ein anderes Thema." : "Falsche Wörter, die du schon lernst, kommen beim Lernen heute nochmal dran.";
+};
+$("qAgain").onclick = newRound;
+$("qTopic").onchange = newRound;
+$("qDir").onchange = newRound;
+$("qSpeak").onclick = () => sayWord(q);
+
+// ================= Sprechen (Shadowing) =================
+const SENT = [...VOCAB["Sätze für den Alltag"], ...XMAS.filter(w => w[0].endsWith("!")), ...VOCAB["Begrüßung & Höflichkeit"]];
+let si = 0;
+function showSentence() {
+  const w = SENT[si];
+  $("spCount").textContent = `Satz ${si + 1} von ${SENT.length}`;
+  $("spRu").textContent = w[0]; $("spTr").textContent = w[1]; $("spDe").textContent = w[2];
+}
+$("spSlow").onclick = () => speak(SENT[si][0], 0.55);
+$("spNormal").onclick = () => speak(SENT[si][0], 0.9);
+$("spShadow").onclick = () => { const t = SENT[si][0]; speak(t, 0.6); speak(t, 0.75, true); speak(t, 0.9, true); };
+$("spPrev").onclick = () => { si = (si - 1 + SENT.length) % SENT.length; showSentence(); };
+$("spNextBtn").onclick = () => { si = (si + 1) % SENT.length; showSentence(); };
+
+// ================= Alphabet =================
+$("letterGroups").innerHTML = LETTER_GROUPS.map(([title, text, letters]) =>
+  `<div class="card"><h3>${esc(title)}</h3><p class="muted">${esc(text)}</p><div class="grid">` +
+  letters.map(([l, p, w, wp]) => `<button class="letter" data-say="${esc(w)}"><b>${esc(l)}</b><small>${esc(p)}</small><small>${esc(w)} · ${esc(wp)}</small></button>`).join("") +
+  `</div></div>`).join("");
+
+// ================= Wörterliste =================
+function renderList() {
+  const s = $("search").value.trim().toLowerCase();
+  $("wordTable").innerHTML = Object.entries(VOCAB).map(([topic, ws]) => {
+    const hits = ws.filter(w => !s || `${w[0]} ${w[1]} ${w[2]}`.toLowerCase().includes(s));
+    if (!hits.length) return "";
+    return `<h3>${esc(topic)}</h3><div class="card tight"><table>` + hits.map(w => {
+      const c = S.cards[keyOf(w)];
+      return `<tr data-say="${esc(w[3] || w[0])}" tabindex="0"><td><span class="r">${esc(w[0])}</span><br><span class="muted">${esc(w[1])}</span></td><td>${esc(w[2])}</td><td class="lv" aria-label="${c ? "Stufe " + c.b : "noch nicht gelernt"}">${c ? "★".repeat(c.b) || "·" : ""}</td></tr>`;
+    }).join("") + `</table></div>`;
+  }).join("") || `<div class="card"><p>Nichts gefunden.</p></div>`;
+}
+$("search").oninput = renderList;
+
+renderStart(); showSentence(); newRound();
+</script>
+</body>
+</html>
