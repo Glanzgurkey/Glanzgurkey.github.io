@@ -277,7 +277,7 @@ td.lv{color:var(--gold2);font-size:.75rem;white-space:nowrap;text-align:right}
     <div class="card">
       <h2>Podcast zum Zuhören</h2>
       <p>Jede Folge dauert ein paar Minuten. Erst hörst du neue Wörter: Russisch, Deutsch, nochmal Russisch. Dann kommen Sätze damit. Am Ende fragt dich die Folge ab: Du hörst Deutsch und sagst das Wort laut auf Russisch, bevor die Antwort kommt.</p>
-      <p class="muted">Der Bildschirm bleibt während einer Folge an. Wenn du das Handy sperrst oder die App verlässt, hört die Folge auf.</p>
+      <p class="muted">Mit der Stimme <b>Alexander</b> läuft die Folge auch bei gesperrtem Handy weiter, die Steuerung findest du dann auf dem Sperrbildschirm. Mit der iPhone-Stimme bleibt der Bildschirm an, sonst hört die Folge auf.</p>
     </div>
     <div class="card flash" id="podPlayer">
       <p class="ask" id="podTitle" style="margin:0"></p>
@@ -295,6 +295,10 @@ td.lv{color:var(--gold2);font-size:.75rem;white-space:nowrap;text-align:right}
         <label>Tempo <select id="podRate"><option value="slow">Langsam</option><option value="normal" selected>Normal</option><option value="fast">Schneller</option></select></label>
         <label class="check"><input type="checkbox" id="podAuto" checked> Danach nächste Folge</label>
       </div>
+      <label id="podVoiceRow" hidden style="width:100%;text-align:left">Stimme
+        <select id="podVoice"><option value="mp3">Alexander (läuft auch bei gesperrtem Handy)</option><option value="tts">iPhone-Stimme</option></select>
+      </label>
+      <audio id="podAudio" preload="metadata"></audio>
     </div>
     <h3>Alle Folgen</h3>
     <div class="card tight" id="podList"></div>
@@ -547,7 +551,7 @@ function rollDay() { if (S.day !== today()) { S.day = today(); S.done = 0; S.fre
 const streakNow = () => (S.goalDay === today() || S.goalDay === dayAt(-1)) ? S.streak : 0;
 const dueWords = () => { const t = today(); return allWords().filter(w => { const c = S.cards[keyOf(w)]; return c && c.d <= t; }); };
 
-let pod = { ep: -1, steps: [], i: 0, playing: false, token: 0, timers: [] };
+let pod = { ep: -1, steps: [], i: 0, playing: false, token: 0, timers: [], mode: "tts" };
 // Beste installierte Stimme: Premium vor Erweitert/Enhanced vor Standard
 const voiceRank = v => /premium/i.test(v.voiceURI + v.name) ? 2 : /enhanced|erweitert|verbessert/i.test(v.voiceURI + v.name) ? 1 : 0;
 const pickVoice = lang => speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(lang)).sort((x, y) => voiceRank(y) - voiceRank(x))[0];
@@ -833,12 +837,50 @@ function clearPodTimers() { pod.timers.forEach(clearTimeout); pod.timers = []; }
 function stopSpeech() { pod.token++; clearPodTimers(); if ("speechSynthesis" in window) speechSynthesis.cancel(); }
 const itemStart = i => pod.steps.findIndex(s => s.item === pod.steps[i].item);
 
-function loadEp(n) { pod.ep = n; pod.steps = epSteps(n); pod.i = 0; renderPod(); renderEpList(); }
+// MP3-Folgen mit Zeitmarken (podcast/folge-NN.json); fehlen sie, spricht die Geräte-Stimme
+const audio = $("podAudio"), MARKS = [], MP3_RATE = { slow: 0.85, normal: 1, fast: 1.15 };
+const pad = n => String(n + 1).padStart(2, "0");
+function loadEp(n) {
+  pod.ep = n; pod.i = 0;
+  const m = $("podVoice").value === "mp3" && MARKS[n];
+  pod.mode = m ? "mp3" : "tts";
+  pod.steps = m ? m.marks : epSteps(n);
+  if (m) { if (!audio.src.endsWith(`folge-${pad(n)}.mp3`)) audio.src = `podcast/folge-${pad(n)}.mp3`; }
+  else if (audio.getAttribute("src")) { audio.pause(); audio.removeAttribute("src"); audio.load(); }
+  renderPod(); renderEpList();
+}
+EPISODES.forEach((_, n) => fetch(`podcast/folge-${pad(n)}.json`).then(r => r.ok ? r.json() : null).then(j => {
+  if (!j || !Array.isArray(j.marks)) return;
+  MARKS[n] = j;
+  if (n === pod.ep && !pod.playing) loadEp(n); else renderEpList();
+}).catch(() => { /* offline oder ohne MP3: Geräte-Stimme */ }));
+function playMp3() {
+  audio.playbackRate = MP3_RATE[$("podRate").value];
+  const st = pod.steps[pod.i];
+  if (pod.i > 0 && st && audio.readyState > 0) audio.currentTime = st.t;
+  if ("mediaSession" in navigator) {
+    try { navigator.mediaSession.metadata = new MediaMetadata({ title: `Folge ${pod.ep + 1}: ${EPISODES[pod.ep][0]}`, artist: "Russisch lernen · Alexander", artwork: [{ src: "apple-touch-icon.png", sizes: "180x180", type: "image/png" }] }); } catch (e) { /* ältere Browser */ }
+    for (const [k, f] of [["play", () => podPlay()], ["pause", () => podPause()], ["previoustrack", () => podJump(-1)], ["nexttrack", () => podJump(1)]])
+      try { navigator.mediaSession.setActionHandler(k, f); } catch (e) { /* nicht unterstützt */ }
+  }
+  audio.play().catch(() => { pod.playing = false; renderPod(); });
+  renderPod();
+}
+audio.addEventListener("timeupdate", () => {
+  if (pod.mode !== "mp3") return;
+  let i = 0; const t = audio.currentTime + 0.05;
+  while (i + 1 < pod.steps.length && pod.steps[i + 1].t <= t) i++;
+  if (i !== pod.i) { pod.i = i; renderPod(); }
+});
+audio.addEventListener("ended", () => { if (pod.mode === "mp3" && pod.playing) episodeEnd(); });
+// Pause/Play vom Sperrbildschirm oder den Kopfhörern
+audio.addEventListener("pause", () => { if (pod.mode === "mp3" && pod.playing && !audio.ended) { pod.playing = false; renderPod(); } });
+audio.addEventListener("play", () => { if (pod.mode === "mp3" && !pod.playing) { pod.playing = true; renderPod(); } });
 function renderPod(msg) {
   const s = pod.steps[Math.min(pod.i, pod.steps.length - 1)];
   $("podTitle").textContent = `Folge ${pod.ep + 1}: ${EPISODES[pod.ep][0]}`;
   $("podLabel").textContent = msg || s.label;
-  $("podTime").textContent = `ca. ${EP_MIN[pod.ep]} Min`;
+  $("podTime").textContent = `ca. ${pod.mode === "mp3" ? Math.max(1, Math.round(MARKS[pod.ep].duration / 60)) : EP_MIN[pod.ep]} Min`;
   $("podBar").style.width = (100 * pod.i / pod.steps.length) + "%";
   $("podRu").textContent = s.show ? s.show[0] : "";
   $("podTr").textContent = s.show ? s.show[1] : "";
@@ -847,7 +889,8 @@ function renderPod(msg) {
 }
 function renderEpList() {
   $("podList").innerHTML = EPISODES.map((e, n) =>
-    `<button class="ep${n === pod.ep ? " cur" : ""}" data-ep="${n}"><b>${n + 1}</b><span>${esc(e[0])}<small>ca. ${EP_MIN[n]} Min · ${e[1].length} Wörter${S.pods.includes(n) ? " · gehört ✓" : ""}</small></span></button>`).join("");
+    `<button class="ep${n === pod.ep ? " cur" : ""}" data-ep="${n}"><b>${n + 1}</b><span>${esc(e[0])}<small>ca. ${MARKS[n] ? Math.max(1, Math.round(MARKS[n].duration / 60)) : EP_MIN[n]} Min · ${e[1].length} Wörter${MARKS[n] ? " · Alexander" : ""}${S.pods.includes(n) ? " · gehört ✓" : ""}</small></span></button>`).join("");
+  $("podVoiceRow").hidden = !MARKS.some(Boolean);
 }
 function runStep() {
   clearPodTimers();
@@ -860,11 +903,11 @@ function runStep() {
     pod.timers.push(setTimeout(() => { if (tok === pod.token) { pod.i++; runStep(); } }, s.pause));
   });
 }
-function podPlay() { stopSpeech(); pod.playing = true; keepAwake(true); runStep(); }
-function podPause() { pod.playing = false; stopSpeech(); keepAwake(false); pod.i = itemStart(Math.min(pod.i, pod.steps.length - 1)); renderPod(); }
+function podPlay() { stopSpeech(); pod.playing = true; if (pod.mode === "mp3") return playMp3(); keepAwake(true); runStep(); }
+function podPause() { pod.playing = false; stopSpeech(); keepAwake(false); if (pod.mode === "mp3") audio.pause(); pod.i = itemStart(Math.min(pod.i, pod.steps.length - 1)); renderPod(); }
 function episodeEnd() {
   if (!S.pods.includes(pod.ep)) { S.pods.push(pod.ep); save(); }
-  if ($("podAuto").checked && pod.ep + 1 < EPISODES.length) { loadEp(pod.ep + 1); runStep(); return; }
+  if ($("podAuto").checked && pod.ep + 1 < EPISODES.length) { loadEp(pod.ep + 1); if (pod.mode === "mp3") playMp3(); else { keepAwake(true); runStep(); } return; }
   const done = pod.ep;
   pod.playing = false; keepAwake(false); loadEp(done);
   renderPod("Folge fertig! Wähle unten die nächste.");
@@ -872,13 +915,16 @@ function episodeEnd() {
 function podJump(dir) {
   const cur = pod.steps[Math.min(pod.i, pod.steps.length - 1)].item, last = pod.steps[pod.steps.length - 1].item;
   const target = Math.max(0, Math.min(last, cur + dir));
-  stopSpeech();
   pod.i = pod.steps.findIndex(s => s.item === target);
+  if (pod.mode === "mp3") { if (audio.readyState > 0) audio.currentTime = pod.steps[pod.i].t; renderPod(); return; }
+  stopSpeech();
   pod.playing ? runStep() : renderPod();
 }
 $("podPlay").onclick = () => pod.playing ? podPause() : podPlay();
 $("podPrev").onclick = () => podJump(-1);
 $("podNext").onclick = () => podJump(1);
+$("podRate").onchange = () => { if (pod.mode === "mp3") audio.playbackRate = MP3_RATE[$("podRate").value]; };
+$("podVoice").onchange = () => { if (pod.playing) podPause(); loadEp(pod.ep); };
 $("podList").onclick = e => { const b = e.target.closest(".ep"); if (!b) return; stopSpeech(); loadEp(+b.dataset.ep); podPlay(); $("podPlayer").scrollIntoView({ block: "start" }); };
 loadEp(0);
 
