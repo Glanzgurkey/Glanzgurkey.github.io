@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Russisch lernen – Weihnachts-Edition</title>
-<meta name="claude:search" content="Weihnachtliche Lern-App für Russisch auf Deutsch mit Karteikarten nach dem Leitner-System, Quiz, Nachsprech-Übungen, Alphabet und Wörterliste. Ein Adventskalender öffnet jeden Tag ein russisches Weihnachtswort. Dunkelgrüne Winternacht mit Schneefall, Lichterkette und einer verschneiten russischen Stadt. Ähnlich einem Vokabeltrainer oder Sprachkurs.">
+<meta name="claude:search" content="Weihnachtliche Lern-App für Russisch auf Deutsch mit Karteikarten nach dem Leitner-System, Quiz, Podcast-Folgen zum Zuhören (Russisch, dann Deutsch), Nachsprech-Übungen, Alphabet und Wörterliste. Ein Adventskalender öffnet jeden Tag ein russisches Weihnachtswort. Dunkelgrüne Winternacht mit Schneefall, Lichterkette und einer verschneiten russischen Stadt. Ähnlich einem Vokabeltrainer oder Sprachkurs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -104,6 +104,15 @@ tr[data-say]:hover{background:var(--soft)}
 .r{font-weight:800}
 td.lv{color:var(--gold2);font-size:.75rem;white-space:nowrap;text-align:right}
 .note{background:#fff4d6;color:#4d3a00}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:8px;width:100%;margin-top:14px}
+.check{display:flex;align-items:center;gap:10px;align-self:flex-end;min-height:48px}
+.check input{width:22px;height:22px;margin:0;accent-color:var(--red);flex:none}
+.ep{display:flex;gap:12px;align-items:center;width:100%;padding:12px 2px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.ep:last-child{border-bottom:0}
+.ep b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.ep.cur b{background:var(--red);color:#fff}
+.ep small{display:block;color:var(--muted);font-size:.85rem}
+.ep:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .snow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(40px,110vh)}}
@@ -122,7 +131,7 @@ td.lv{color:var(--gold2);font-size:.75rem;white-space:nowrap;text-align:right}
   <button class="active" data-tab="start"><svg class="i" viewBox="0 0 24 24"><path d="M12 2 7 9h3l-5 6h4l-4 5h14l-4-5h4l-5-6h3z"/><path d="M12 20v3"/></svg>Start</button>
   <button data-tab="learn"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg>Lernen</button>
   <button data-tab="quiz"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5V14M12 17.5h.01"/></svg>Quiz</button>
-  <button data-tab="speak"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/><path d="M8 10h8"/></svg>Sprechen</button>
+  <button data-tab="speak"><svg class="i" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15h3v6H5a1 1 0 0 1-1-1zM20 15h-3v6h2a1 1 0 0 0 1-1z"/></svg>Hören</button>
   <button data-tab="abc"><svg viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor" font-family="Nunito,system-ui,sans-serif">Я</text></svg>ABC</button>
   <button data-tab="list"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Wörter</button>
 </nav>
@@ -173,6 +182,7 @@ td.lv{color:var(--gold2);font-size:.75rem;white-space:nowrap;text-align:right}
       <p class="muted" id="goalMsg"></p>
       <p class="muted" id="stWords"></p>
       <button class="btn red wide" data-go="learn">Jetzt lernen</button>
+      <button class="btn wide" data-go="speak" style="margin-top:10px">Podcast hören</button>
     </div>
 
     <div class="card note" id="voiceNote" hidden>
@@ -262,8 +272,33 @@ td.lv{color:var(--gold2);font-size:.75rem;white-space:nowrap;text-align:right}
     </div>
   </section>
 
-  <!-- SPRECHEN -->
+  <!-- HÖREN: Podcast + Nachsprechen -->
   <section id="speak" hidden>
+    <div class="card">
+      <h2>Podcast zum Zuhören</h2>
+      <p>Jede Folge dauert ein paar Minuten. Erst hörst du neue Wörter: Russisch, Deutsch, nochmal Russisch. Dann kommen Sätze damit. Am Ende fragt dich die Folge ab: Du hörst Deutsch und sagst das Wort laut auf Russisch, bevor die Antwort kommt.</p>
+      <p class="muted">Der Bildschirm bleibt während einer Folge an. Wenn du das Handy sperrst oder die App verlässt, hört die Folge auf.</p>
+    </div>
+    <div class="card flash" id="podPlayer">
+      <p class="ask" id="podTitle" style="margin:0"></p>
+      <div class="level"><span id="podLabel"></span><span id="podTime"></span></div>
+      <div class="progress" style="width:100%"><div id="podBar"></div></div>
+      <div class="ru" id="podRu"></div>
+      <div class="tr" id="podTr"></div>
+      <div class="de" id="podDe"></div>
+      <div class="three">
+        <button class="btn" id="podPrev">Zurück</button>
+        <button class="btn red" id="podPlay">Abspielen</button>
+        <button class="btn" id="podNext">Weiter</button>
+      </div>
+      <div class="row" style="width:100%;margin-top:12px;text-align:left">
+        <label>Tempo <select id="podRate"><option value="slow">Langsam</option><option value="normal" selected>Normal</option><option value="fast">Schneller</option></select></label>
+        <label class="check"><input type="checkbox" id="podAuto" checked> Danach nächste Folge</label>
+      </div>
+    </div>
+    <h3>Alle Folgen</h3>
+    <div class="card tight" id="podList"></div>
+    <h3>Nachsprechen</h3>
     <div class="card">
       <h2>Nachsprechen (Shadowing)</h2>
       <p>1. Hör dir den Satz <b>langsam</b> an und lies mit.<br>2. Sprich ihn nach jedem Hören <b>laut nach</b>.<br>3. Drück auf <b>3× hintereinander</b> und sprich <b>gleichzeitig</b> mit, wie ein Schatten.</p>
@@ -373,6 +408,14 @@ const VOCAB = {
   ],
   "Zeit & Wetter": [
     ["сегодня","siWODnja","heute"],["завтра","SAFtra","morgen"],["вчера","fschiRA","gestern"],["утро","Utra","der Morgen"],["вечер","WJEtscher","Abend"],["ночь","notsch","Nacht"],["неделя","niDJElja","Woche"],["зима","siMA","Winter"],["лето","LJEta","Sommer"],["солнце","SONze","Sonne"],["дождь","doscht","Regen"],["холодно","CHOladna","es ist kalt"],["тепло","tipLO","es ist warm"]
+  ],
+  "Auf der Arbeit": [
+    ["коллега","kaLJEga","Kollege, Kollegin"],["начальник","naTSCHALnik","Chef"],["офис","Ofis","Büro"],["компьютер","kampJUtjer","Computer"],["телефон","tiliFON","Telefon"],["письмо","pisMO","Brief, E-Mail"],
+    ["встреча","FSTRJEtscha","Treffen, Termin"],["задача","saDAtscha","Aufgabe"],["перерыв","pjeriRYF","Pause"],["обед","aBJET","Mittagessen"],["зарплата","sarPLAta","Gehalt"],["отпуск","OTpusk","Urlaub"],["занят","SAnjat","beschäftigt"]
+  ],
+  "Unterwegs": [
+    ["улица","Uliza","Straße"],["магазин","magaSIN","Geschäft, Laden"],["вокзал","wagSAL","Bahnhof"],["аэропорт","aeraPORT","Flughafen"],["метро","miTRO","U-Bahn"],["автобус","afTObus","Bus"],["машина","maSCHIna","Auto"],
+    ["билет","biLJET","Fahrkarte, Ticket"],["налево","naLJEwa","nach links"],["направо","naPRAwa","nach rechts"],["прямо","PRJAma","geradeaus"],["далеко","daliKO","weit weg"],["близко","BLISka","nah"]
   ]
 };
 // Buchstaben als eigenes Thema: [Buchstabe, Beispielwort (Aussprache), Laut, Vorlese-Text]
@@ -416,19 +459,67 @@ const TIPS = {
   "Снегурочка": "Die Enkelin von Ded Moros. Sie begleitet ihn beim Verteilen der Geschenke.",
   "Дед Мороз": "Er bringt in Russland die Geschenke, und zwar an Silvester, nicht an Heiligabend.",
   "Новый год": "Neujahr ist in Russland das größte Familienfest des Jahres.",
-  "С Рождеством!": "Russisch-orthodoxe Weihnachten feiert man am 7. Januar."
+  "С Рождеством!": "Russisch-orthodoxe Weihnachten feiert man am 7. Januar.",
+  "офис": "Wie englisch „office“.",
+  "занят": "Eine Frau sagt занята (sanjaTA).",
+  "аэропорт": "Aero + Port, wie englisch „airport“.",
+  "автобус": "Wie „Autobus“.",
+  "машина": "Wie „Maschine“.",
+  "билет": "Wie „Billett“, so heißt die Fahrkarte in der Schweiz.",
+  "налево": "лево = links. На + лево = nach links.",
+  "направо": "право = rechts. На + право = nach rechts."
 };
 
 const METHODS = [
   ["Die häufigsten Wörter zuerst", "Wenige sehr häufige Wörter machen einen großen Teil jedes Textes aus. Im Englischen decken die 2.000 häufigsten Wortfamilien bis zu 80 % normaler Texte ab.", "Beim Lernen kommt zuerst das Thema „Die wichtigsten Wörter“.", "https://www.wikiwand.com/en/Word_frequency", "Word frequency (Übersicht)"],
-  ["Abfragen statt nochmal lesen", "Wer sich selbst abfragt, behält nach einer Woche deutlich mehr als jemand, der nur nochmal liest, obwohl sich Lesen sicherer anfühlt.", "Jede Karte zeigt erst die Frage. Du antwortest im Kopf und deckst dann auf. Dazu gibt es das Quiz.", "https://pubmed.ncbi.nlm.nih.gov/16507066/", "Roediger & Karpicke (2006)"],
+  ["Abfragen statt nochmal lesen", "Wer sich selbst abfragt, behält nach einer Woche deutlich mehr als jemand, der nur nochmal liest, obwohl sich Lesen sicherer anfühlt.", "Jede Karte zeigt erst die Frage. Du antwortest im Kopf und deckst dann auf. Dazu gibt es das Quiz und die Abfrage am Ende jeder Podcast-Folge.", "https://pubmed.ncbi.nlm.nih.gov/16507066/", "Roediger & Karpicke (2006)"],
   ["Mit Abständen wiederholen", "Über mehrere Tage verteilt wiederholen wirkt viel stärker, als alles auf einmal zu pauken.", "Was du weißt, kommt nach 1, 3, 7, 14, 30 und 60 Tagen wieder. Was du nicht weißt, kommt gleich nochmal. Darum: lieber jeden Tag 20 Karten.", "https://link.springer.com/10.1007/s10648-020-09572-8", "Latimier u. a. (2021), Meta-Analyse"],
   ["Eselsbrücken bauen", "Ein ähnlich klingendes Wort plus ein Bild im Kopf: Mit dieser Schlüsselwort-Methode lernten Testpersonen russische Vokabeln deutlich besser (Atkinson & Raugh, 1975).", "Bei vielen Wörtern steht auf der Rückseite eine Merkhilfe.", "https://link.springer.com/content/pdf/10.3758/s13421-019-00936-2.pdf", "Miyatsu & McDaniel (2019)"],
   ["Erst verstehen, dann selbst sagen", "Ein Wort selbst hervorzubringen festigt es auf Dauer stärker, als es nur wiederzuerkennen.", "Ab Stufe 2 dreht sich die Karte um: Du siehst Deutsch und sagst das russische Wort.", "https://ies.ed.gov/use-work/awards/test-enhanced-learning-classroom", "IES-Projekt zum Testing-Effekt"],
-  ["Nachsprechen wie ein Schatten", "Beim Shadowing sprichst du gleichzeitig mit. Studien zeigen: Man spricht flüssiger und ist besser zu verstehen.", "Im Bereich „Sprechen“ übst du ganze Sätze.", "https://ora.ox.ac.uk/objects/uuid:3104cae1-3a6b-400a-b173-de44384238d2", "Übersichtsarbeit, Universität Oxford (2025)"]
+  ["Nachsprechen wie ein Schatten", "Beim Shadowing sprichst du gleichzeitig mit. Studien zeigen: Man spricht flüssiger und ist besser zu verstehen.", "Im Bereich „Hören“ übst du unter „Nachsprechen“ ganze Sätze.", "https://ora.ox.ac.uk/objects/uuid:3104cae1-3a6b-400a-b173-de44384238d2", "Übersichtsarbeit, Universität Oxford (2025)"]
+];
+
+// Podcast-Folgen: [Titel, Wörter, Beispielsätze [Russisch, Deutsch]]
+const TOP = VOCAB["Die wichtigsten Wörter"];
+const EPISODES = [
+  ["Die wichtigsten Wörter 1: ich, du, ja, nein", TOP.slice(0, 14), [
+    ["Да, это я.","Ja, das bin ich."],["Нет, это не он.","Nein, das ist er nicht."],["Ты и я.","Du und ich."],["Она здесь, а он там.","Sie ist hier, und er ist dort."],["Мы или они?","Wir oder sie?"],["Вы понимаете? Да, но не всё.","Verstehen Sie? Ja, aber nicht alles."]]],
+  ["Die wichtigsten Wörter 2: was, wo, wann, wie", TOP.slice(14, 29), [
+    ["Что это?","Was ist das?"],["Кто это?","Wer ist das?"],["Где ты?","Wo bist du?"],["Когда ты дома?","Wann bist du zu Hause?"],["Почему нет?","Warum nicht?"],["Сколько стоит чай?","Wie viel kostet der Tee?"],["Кофе с молоком.","Kaffee mit Milch."],["Чай без сахара.","Tee ohne Zucker."]]],
+  ["Die wichtigsten Wörter 3: hier, jetzt, sehr, gut", TOP.slice(29, 44), [
+    ["Я здесь.","Ich bin hier."],["Сейчас я дома.","Jetzt bin ich zu Hause."],["Очень хорошо!","Sehr gut!"],["Я тоже.","Ich auch."],["Уже поздно.","Es ist schon spät."],["Ещё раз, пожалуйста.","Noch einmal, bitte."],["Только немного.","Nur ein bisschen."],["Мне нужно работать.","Ich muss arbeiten."]]],
+  ["Die wichtigsten Wörter 4: Zeit, Geld, groß, neu", TOP.slice(44, 59), [
+    ["Это мой дом.","Das ist mein Haus."],["Это твой кофе?","Ist das dein Kaffee?"],["Всё хорошо.","Alles gut."],["У меня нет времени.","Ich habe keine Zeit."],["Время – деньги.","Zeit ist Geld."],["Большой дом и маленький сад.","Ein großes Haus und ein kleiner Garten."],["Он хороший человек.","Er ist ein guter Mensch."],["Хорошего дня!","Einen schönen Tag!"]]],
+  ["Die wichtigsten Wörter 5: die wichtigsten Verben", TOP.slice(59), [
+    ["Я не знаю.","Ich weiß nicht."],["Я хочу кофе.","Ich möchte Kaffee."],["Ты говоришь по-русски?","Sprichst du Russisch?"],["Я тебя понимаю.","Ich verstehe dich."],["Что ты делаешь?","Was machst du?"],["Я думаю, да.","Ich glaube, ja."],["Я живу в Германии.","Ich wohne in Deutschland."],["У меня есть брат.","Ich habe einen Bruder."],["Я могу помочь.","Ich kann helfen."]]],
+  ["Sätze für den Alltag", VOCAB["Sätze für den Alltag"], []],
+  ["Begrüßung und Höflichkeit", VOCAB["Begrüßung & Höflichkeit"], [
+    ["Привет! Как дела?","Hallo! Wie geht's?"],["Спасибо, хорошо.","Danke, gut."],["Доброе утро, мама!","Guten Morgen, Mama!"],["Спасибо большое!","Vielen Dank!"],["Извините, где туалет?","Entschuldigung, wo ist die Toilette?"],["Пока, до завтра!","Tschüss, bis morgen!"]]],
+  ["Weihnachten 1: Schnee und Winter", XMAS.slice(0, 12), [
+    ["На улице идёт снег.","Draußen schneit es."],["Сегодня сильный мороз.","Heute ist starker Frost."],["Где мои варежки?","Wo sind meine Fäustlinge?"],["Дети катаются на санках.","Die Kinder fahren Schlitten."],["Мы идём на каток.","Wir gehen zur Eisbahn."],["Это подарок для тебя.","Das ist ein Geschenk für dich."]]],
+  ["Weihnachten 2: Neujahr feiern", XMAS.slice(12), [
+    ["Ёлка очень красивая.","Der Tannenbaum ist sehr schön."],["Дед Мороз принёс подарки.","Väterchen Frost hat Geschenke gebracht."],["Мы едим мандарины.","Wir essen Mandarinen."],["В полночь пьём шампанское.","Um Mitternacht trinken wir Sekt."],["Новый год – мой любимый праздник.","Neujahr ist mein liebstes Fest."],["С Рождеством и с Новым годом!","Frohe Weihnachten und ein frohes neues Jahr!"]]],
+  ["Zahlen", VOCAB["Zahlen"], [
+    ["Один кофе, пожалуйста.","Einen Kaffee, bitte."],["Два чая, пожалуйста.","Zwei Tee, bitte."],["Три дня.","Drei Tage."],["Пять минут.","Fünf Minuten."],["Сто рублей.","Hundert Rubel."],["Тысяча и одна ночь.","Tausendundeine Nacht."]]],
+  ["Familie und Menschen", VOCAB["Familie & Menschen"], [
+    ["Это моя мама.","Das ist meine Mama."],["У меня есть брат и сестра.","Ich habe einen Bruder und eine Schwester."],["Мой сын и моя дочь.","Mein Sohn und meine Tochter."],["Бабушка и дедушка дома.","Oma und Opa sind zu Hause."],["Это мой друг.","Das ist mein Freund."],["Моя семья большая.","Meine Familie ist groß."]]],
+  ["Essen und Trinken", VOCAB["Essen & Trinken"], [
+    ["Чай или кофе?","Tee oder Kaffee?"],["Кофе с молоком, пожалуйста.","Kaffee mit Milch, bitte."],["Хлеб и сыр.","Brot und Käse."],["Очень вкусно!","Sehr lecker!"],["Я не ем мясо.","Ich esse kein Fleisch."],["Стакан воды, пожалуйста.","Ein Glas Wasser, bitte."],["Одно пиво, пожалуйста.","Ein Bier, bitte."]]],
+  ["Zuhause", VOCAB["Zuhause"], [
+    ["Мой дом – твой дом.","Mein Haus ist dein Haus."],["Где ключ?","Wo ist der Schlüssel?"],["Ключ на столе.","Der Schlüssel liegt auf dem Tisch."],["Закрой окно, пожалуйста.","Mach bitte das Fenster zu."],["Включи свет.","Mach das Licht an."],["Кухня маленькая, но хорошая.","Die Küche ist klein, aber gut."]]],
+  ["Alltags-Verben", VOCAB["Alltags-Verben"], [
+    ["Я хочу пить.","Ich habe Durst. Wörtlich: Ich will trinken."],["Я хочу спать.","Ich bin müde. Wörtlich: Ich will schlafen."],["Я читаю книгу.","Ich lese ein Buch."],["Позвони мне!","Ruf mich an!"],["Подожди, пожалуйста.","Warte bitte."],["Я учу русский язык.","Ich lerne Russisch."],["Что ты смотришь?","Was schaust du?"]]],
+  ["Zeit und Wetter", VOCAB["Zeit & Wetter"], [
+    ["Сегодня холодно.","Heute ist es kalt."],["Завтра будет тепло.","Morgen wird es warm."],["Вчера был дождь.","Gestern hat es geregnet."],["Какая сегодня погода?","Wie ist das Wetter heute?"],["Зимой очень холодно.","Im Winter ist es sehr kalt."],["Летом светит солнце.","Im Sommer scheint die Sonne."],["До следующей недели!","Bis nächste Woche!"]]],
+  ["Auf der Arbeit", VOCAB["Auf der Arbeit"], [
+    ["Я на работе.","Ich bin auf der Arbeit."],["У меня перерыв.","Ich habe Pause."],["Когда обед?","Wann ist Mittagessen?"],["Мой начальник в офисе.","Mein Chef ist im Büro."],["Это моя коллега.","Das ist meine Kollegin."],["Он сейчас занят.","Er ist gerade beschäftigt."],["Позвони мне позже.","Ruf mich später an."],["Я хочу в отпуск!","Ich will in den Urlaub!"]]],
+  ["Unterwegs in der Stadt", VOCAB["Unterwegs"], [
+    ["Где метро?","Wo ist die U-Bahn?"],["Прямо, потом налево.","Geradeaus, dann links."],["Это далеко?","Ist das weit weg?"],["Нет, это близко.","Nein, das ist nah."],["Один билет, пожалуйста.","Eine Fahrkarte, bitte."],["Я еду на вокзал.","Ich fahre zum Bahnhof."],["Магазин на этой улице.","Der Laden ist in dieser Straße."]]]
 ];
 
 // Selbst-Checks der Daten
+console.assert(EPISODES.slice(0, 5).reduce((n, e) => n + e[1].length, 0) === TOP.length, "Folgen 1–5 enthalten alle wichtigsten Wörter genau einmal");
+console.assert(EPISODES.every(e => e[1] && e[1].length >= 10), "Jede Folge hat mindestens 10 Wörter");
 const ADVENT_ORDER = [13,6,20,2,17,9,24,4,11,19,1,15,8,22,5,12,18,3,23,10,16,7,21,14];
 console.assert(VOCAB["Buchstaben"].length === 33, "Alphabet muss 33 Buchstaben haben");
 console.assert(XMAS.length === 24, "Adventskalender braucht 24 Türchen");
@@ -450,20 +541,33 @@ const SPK = '<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><
 const STORE = "russisch-weihnacht-v1";
 let S = null;
 try { S = JSON.parse(localStorage.getItem(STORE)); } catch (e) { S = null; }
-S = Object.assign({ cards: {}, day: "", done: 0, fresh: 0, bonus: 0, streak: 0, goalDay: "", advent: [] }, S || {});
+S = Object.assign({ cards: {}, day: "", done: 0, fresh: 0, bonus: 0, streak: 0, goalDay: "", advent: [], pods: [] }, S || {});
 function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* privat-Modus: läuft ohne Speichern weiter */ } }
 function rollDay() { if (S.day !== today()) { S.day = today(); S.done = 0; S.fresh = 0; S.bonus = 0; } }
 const streakNow = () => (S.goalDay === today() || S.goalDay === dayAt(-1)) ? S.streak : 0;
 const dueWords = () => { const t = today(); return allWords().filter(w => { const c = S.cards[keyOf(w)]; return c && c.d <= t; }); };
 
-function speak(text, rate = 0.8, queue = false) {
-  if (!("speechSynthesis" in window)) return;
-  const u = new SpeechSynthesisUtterance(text.replace(/…/g, ""));
-  u.lang = "ru-RU"; u.rate = rate;
-  const v = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith("ru"));
+let pod = { ep: -1, steps: [], i: 0, playing: false, token: 0, timers: [] };
+// Spricht Text auf Russisch ("ru") oder Deutsch ("de"); onDone kommt sicher, auch wenn der Browser kein Ende meldet
+function utter(text, lang, rate, onDone) {
+  if (!("speechSynthesis" in window)) { if (onDone) pod.timers.push(setTimeout(onDone, 800)); return; }
+  const u = new SpeechSynthesisUtterance(text.replace(/…/g, "").replace(/ \/ /g, lang === "de" ? " oder " : " "));
+  u.lang = lang === "ru" ? "ru-RU" : "de-DE"; u.rate = rate;
+  const v = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith(lang));
   if (v) u.voice = v;
-  if (!queue) speechSynthesis.cancel();
+  if (onDone) {
+    let done = false;
+    const fin = () => { if (!done) { done = true; onDone(); } };
+    u.onend = fin; u.onerror = fin;
+    pod.timers.push(setTimeout(fin, 1500 + text.length * 160 / rate));
+  }
+  pod.u = u; // Referenz behalten: sonst meldet Chrome das Ende manchmal nicht
   speechSynthesis.speak(u);
+}
+function speak(text, rate = 0.8, queue = false) {
+  if (pod.playing) podPause(); // Vorlesen in anderen Bereichen pausiert den Podcast
+  if (!queue && "speechSynthesis" in window) speechSynthesis.cancel();
+  utter(text, "ru", rate);
 }
 const sayWord = w => speak(w[3] || w[0]);
 function checkVoice() {
@@ -684,6 +788,96 @@ $("qAgain").onclick = newRound;
 $("qTopic").onchange = newRound;
 $("qDir").onchange = newRound;
 $("qSpeak").onclick = () => sayWord(q);
+
+// ================= Podcast =================
+const RATES = { slow: 0.65, normal: 0.8, fast: 0.95 };
+function epSteps(n) {
+  const [title, words, sents] = EPISODES[n], steps = [];
+  let item = 0;
+  const add = (lang, text, pause, show, label) => steps.push({ lang, text, pause, show, label, item });
+  add("de", `Folge ${n + 1}. ${title}. Hör gut zu und sprich jedes russische Wort laut nach.`, 900, null, "Einleitung"); item++;
+  words.forEach((w, i) => {
+    const show = [w[0], w[1], w[2]], l = `Neue Wörter ${i + 1} von ${words.length}`;
+    add("ru", w[0], 1300, show, l); add("de", w[2], 1000, show, l); add("ru", w[0], 2500, show, l); item++;
+  });
+  if (sents.length) {
+    add("de", "Jetzt kommen Sätze mit diesen Wörtern.", 900, null, "Sätze"); item++;
+    sents.forEach(([ru, de], i) => {
+      const show = [ru, "", de], l = `Sätze ${i + 1} von ${sents.length}`;
+      add("ru", ru, 1300, show, l); add("de", de, 1000, show, l); add("ru", ru, 3000, show, l); item++;
+    });
+  }
+  add("de", "Jetzt bist du dran. Ich sage das Wort auf Deutsch. Sag es laut auf Russisch, bevor die Antwort kommt.", 1000, null, "Abfrage"); item++;
+  shuffle(words).forEach((w, i) => {
+    const l = `Abfrage ${i + 1} von ${words.length}`;
+    add("de", w[2], 3500, ["?", "", w[2]], l); add("ru", w[0], 1800, [w[0], w[1], w[2]], l); item++;
+  });
+  add("de", `Super! Das war Folge ${n + 1}.`, 600, null, "Ende");
+  return steps;
+}
+const EP_MIN = EPISODES.map((_, n) => Math.max(1, Math.round(epSteps(n).reduce((t, s) => t + s.text.length * 85 + s.pause, 0) / 60000)));
+
+let wake = null;
+async function keepAwake(on) {
+  try {
+    if (on && !wake && "wakeLock" in navigator) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); }
+    else if (!on && wake) { await wake.release(); wake = null; }
+  } catch (e) { wake = null; } // nicht überall erlaubt: dann geht der Bildschirm wie gewohnt aus
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && pod.playing) keepAwake(true); });
+
+function clearPodTimers() { pod.timers.forEach(clearTimeout); pod.timers = []; }
+function stopSpeech() { pod.token++; clearPodTimers(); if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+const itemStart = i => pod.steps.findIndex(s => s.item === pod.steps[i].item);
+
+function loadEp(n) { pod.ep = n; pod.steps = epSteps(n); pod.i = 0; renderPod(); renderEpList(); }
+function renderPod(msg) {
+  const s = pod.steps[Math.min(pod.i, pod.steps.length - 1)];
+  $("podTitle").textContent = `Folge ${pod.ep + 1}: ${EPISODES[pod.ep][0]}`;
+  $("podLabel").textContent = msg || s.label;
+  $("podTime").textContent = `ca. ${EP_MIN[pod.ep]} Min`;
+  $("podBar").style.width = (100 * pod.i / pod.steps.length) + "%";
+  $("podRu").textContent = s.show ? s.show[0] : "";
+  $("podTr").textContent = s.show ? s.show[1] : "";
+  $("podDe").textContent = s.show ? s.show[2] : s.text;
+  $("podPlay").textContent = pod.playing ? "Pause" : "Abspielen";
+}
+function renderEpList() {
+  $("podList").innerHTML = EPISODES.map((e, n) =>
+    `<button class="ep${n === pod.ep ? " cur" : ""}" data-ep="${n}"><b>${n + 1}</b><span>${esc(e[0])}<small>ca. ${EP_MIN[n]} Min · ${e[1].length} Wörter${S.pods.includes(n) ? " · gehört ✓" : ""}</small></span></button>`).join("");
+}
+function runStep() {
+  clearPodTimers();
+  if (!pod.playing) return;
+  if (pod.i >= pod.steps.length) return episodeEnd();
+  const s = pod.steps[pod.i], tok = pod.token, r = RATES[$("podRate").value];
+  renderPod();
+  utter(s.text, s.lang, s.lang === "ru" ? r : Math.min(1, r + 0.15), () => {
+    if (tok !== pod.token) return;
+    pod.timers.push(setTimeout(() => { if (tok === pod.token) { pod.i++; runStep(); } }, s.pause));
+  });
+}
+function podPlay() { stopSpeech(); pod.playing = true; keepAwake(true); runStep(); }
+function podPause() { pod.playing = false; stopSpeech(); keepAwake(false); pod.i = itemStart(Math.min(pod.i, pod.steps.length - 1)); renderPod(); }
+function episodeEnd() {
+  if (!S.pods.includes(pod.ep)) { S.pods.push(pod.ep); save(); }
+  if ($("podAuto").checked && pod.ep + 1 < EPISODES.length) { loadEp(pod.ep + 1); runStep(); return; }
+  const done = pod.ep;
+  pod.playing = false; keepAwake(false); loadEp(done);
+  renderPod("Folge fertig! Wähle unten die nächste.");
+}
+function podJump(dir) {
+  const cur = pod.steps[Math.min(pod.i, pod.steps.length - 1)].item, last = pod.steps[pod.steps.length - 1].item;
+  const target = Math.max(0, Math.min(last, cur + dir));
+  stopSpeech();
+  pod.i = pod.steps.findIndex(s => s.item === target);
+  pod.playing ? runStep() : renderPod();
+}
+$("podPlay").onclick = () => pod.playing ? podPause() : podPlay();
+$("podPrev").onclick = () => podJump(-1);
+$("podNext").onclick = () => podJump(1);
+$("podList").onclick = e => { const b = e.target.closest(".ep"); if (!b) return; stopSpeech(); loadEp(+b.dataset.ep); podPlay(); $("podPlayer").scrollIntoView({ block: "start" }); };
+loadEp(0);
 
 // ================= Sprechen (Shadowing) =================
 const SENT = [...VOCAB["Sätze für den Alltag"], ...XMAS.filter(w => w[0].endsWith("!")), ...VOCAB["Begrüßung & Höflichkeit"]];
