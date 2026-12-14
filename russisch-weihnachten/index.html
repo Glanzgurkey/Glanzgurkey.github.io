@@ -548,12 +548,15 @@ const streakNow = () => (S.goalDay === today() || S.goalDay === dayAt(-1)) ? S.s
 const dueWords = () => { const t = today(); return allWords().filter(w => { const c = S.cards[keyOf(w)]; return c && c.d <= t; }); };
 
 let pod = { ep: -1, steps: [], i: 0, playing: false, token: 0, timers: [] };
+// Beste installierte Stimme: Premium vor Erweitert/Enhanced vor Standard
+const voiceRank = v => /premium/i.test(v.voiceURI + v.name) ? 2 : /enhanced|erweitert|verbessert/i.test(v.voiceURI + v.name) ? 1 : 0;
+const pickVoice = lang => speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(lang)).sort((x, y) => voiceRank(y) - voiceRank(x))[0];
 // Spricht Text auf Russisch ("ru") oder Deutsch ("de"); onDone kommt sicher, auch wenn der Browser kein Ende meldet
 function utter(text, lang, rate, onDone) {
   if (!("speechSynthesis" in window)) { if (onDone) pod.timers.push(setTimeout(onDone, 800)); return; }
   const u = new SpeechSynthesisUtterance(text.replace(/…/g, "").replace(/ \/ /g, lang === "de" ? " oder " : " "));
   u.lang = lang === "ru" ? "ru-RU" : "de-DE"; u.rate = rate;
-  const v = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith(lang));
+  const v = pickVoice(lang);
   if (v) u.voice = v;
   if (onDone) {
     let done = false;
